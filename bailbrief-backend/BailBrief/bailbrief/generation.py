@@ -326,6 +326,9 @@ class Explainer:
         self.client = client
         self.owns_client = client is None
         self.client_lock = Lock()
+        # The reason code of the latest failed explanation (never the key or the prompt),
+        # shown on /health so a hosted deploy can be diagnosed without reading logs.
+        self.last_error: str | None = None
         self.in_flight = BoundedSemaphore(settings.max_in_flight)
 
     def __enter__(self):
@@ -448,12 +451,15 @@ class Explainer:
             if result["status"] == "ok":
                 # Only verified answers are cached, so a bad draft is retried next time.
                 self.cache.set(cache_key, json.dumps(result, ensure_ascii=False))
+                self.last_error = None
             return {**result, **related}
         except GenerationUnavailable as error:
-            LOGGER.info("Generation unavailable (%s)", error)
+            self.last_error = str(error)
+            LOGGER.warning("Generation unavailable (%s)", error)
             return answer_response("temporarily_unavailable", "Judgment explanation is temporarily unavailable.", reference)
         except (OSError, sqlite3.Error, ValueError, KeyError, IndexError, TypeError):
-            LOGGER.info("Generation unavailable (evidence_validation_failed)")
+            self.last_error = "evidence_validation_failed"
+            LOGGER.warning("Generation unavailable (evidence_validation_failed)")
             return answer_response("temporarily_unavailable", "Verified case evidence is temporarily unavailable.")
         finally:
             self.in_flight.release()

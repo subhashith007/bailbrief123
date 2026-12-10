@@ -37,7 +37,7 @@ services:
       - key: BAILBRIEF_GROQ_CACHE_TTL_SECONDS
         value: "86400"
       - key: BAILBRIEF_REQUEST_TIMEOUT_SECONDS
-        value: "8"
+        value: "25"
       - key: BAILBRIEF_MAX_IN_FLIGHT_REQUESTS
         value: "2"
       - key: OMP_NUM_THREADS
@@ -47,4 +47,4 @@ services:
       - key: GROQ_API_KEY
         sync: false
       - key: BAILBRIEF_GROQ_MODEL
-        value: openai/gpt-oss-20b
+        value: openai/gpt-oss-120b

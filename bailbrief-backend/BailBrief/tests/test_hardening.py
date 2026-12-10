@@ -345,5 +345,5 @@ def test_masks_names_in_court_caption_layout():
 def test_related_note_lists_other_close_cases():
     from bailbrief.service import related_note
     note = related_note(["0246", "0245", "0310"], "0245")
-    assert "closest match (case 0245)" in note and "case 0246, case 0310" in note
+    assert "closest match (case 245)" in note and "case 246, case 310" in note
     assert related_note([], "0245") is None and related_note(None, "0245") is None

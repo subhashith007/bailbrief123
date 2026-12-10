@@ -516,7 +516,12 @@ def _sample_case(identifier: str) -> dict | None:
 
 def related_note(related, case_id) -> str | None:
     """Explain that a general question is answered from the closest case, and list near matches."""
-    others = [str(item) for item in (related or []) if str(item) != str(case_id)]
+    def shown(item) -> str:
+        text = str(item)
+        return (text.lstrip("0") or "0") if text.isdigit() else text
+
+    others = [shown(item) for item in (related or []) if shown(item) != shown(case_id)]
+    case_id = shown(case_id)
     if not others:
         return None
     listed = ", ".join(f"case {item}" for item in others)
@@ -604,6 +609,9 @@ class BailBriefService:
         else:
             status = "ok"
         return {"status": status, "data_source": "index" if cases else "demo_samples", **checks,
+                "groq_model": self.settings.model if self.settings else None,
+                "request_timeout_seconds": self.settings.timeout if self.settings else None,
+                "last_ai_error": getattr(self.explainer, "last_error", None),
                 "problems": problems}
 
     def list_cases(self, limit: int = 100, owner: str = "local") -> list[dict]:
