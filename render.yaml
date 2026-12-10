@@ -38,6 +38,8 @@ services:
         value: "86400"
       - key: BAILBRIEF_REQUEST_TIMEOUT_SECONDS
         value: "25"
+      - key: BAILBRIEF_WARM_START
+        value: "true"
       - key: BAILBRIEF_MAX_IN_FLIGHT_REQUESTS
         value: "2"
       - key: OMP_NUM_THREADS

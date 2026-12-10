@@ -2,6 +2,8 @@
 
 from contextlib import closing
 from dataclasses import dataclass, field
+import os
+import threading
 import json
 from pathlib import Path
 import re
@@ -560,11 +562,25 @@ class BailBriefService:
             try:
                 service.retriever = Retriever(bundle_dir, model_dir)
                 service.explainer = Explainer(service.retriever, settings, budget=budget)
+                if os.environ.get("BAILBRIEF_WARM_START", "").strip().lower() in {"1", "true", "yes"}:
+                    threading.Thread(target=service.warm_up, name="bailbrief-warm-up", daemon=True).start()
             except Exception as error:  # noqa: BLE001 - reported by /health
                 service.retriever = None
                 service.explainer = None
                 service.load_error = type(error).__name__
         return service
+
+    def warm_up(self) -> None:
+        """Load the search index and embedding model in the background after start-up,
+        so the first visitor's question does not pay for it."""
+        retriever = self.retriever
+        if retriever is None:
+            return
+        try:
+            with retriever._lock:
+                retriever._open_semantic()
+        except Exception:  # noqa: BLE001 - the first real question reports the problem
+            pass
 
     def has_catalog(self) -> bool:
         return (self.bundle_dir / CATALOG_NAME).exists()
@@ -612,6 +628,7 @@ class BailBriefService:
                 "groq_model": self.settings.model if self.settings else None,
                 "request_timeout_seconds": self.settings.timeout if self.settings else None,
                 "last_ai_error": getattr(self.explainer, "last_error", None),
+                "last_ai_timing_ms": getattr(self.explainer, "last_timing", None),
                 "problems": problems}
 
     def list_cases(self, limit: int = 100, owner: str = "local") -> list[dict]:

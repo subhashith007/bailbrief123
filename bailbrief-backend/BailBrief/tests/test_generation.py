@@ -316,3 +316,12 @@ def test_dotenv_and_missing_key(bundle, monkeypatch):
     assert settings.api_key == "sample-key" and "sample-key" not in repr(settings)
     monkeypatch.setenv("GROQ_API_KEY", "injected-key")
     assert Settings.from_env(env_file).api_key == "injected-key"
+
+
+def test_failure_reason_and_timing_are_recorded(bundle, provider):
+    error = httpx.Response(429, headers={"Retry-After": "60"}, json={"error": {"message": "private provider error"}})
+    client, calls = provider(error)
+    explainer = Explainer(Retriever(bundle), Settings(), client)
+    assert explainer.explain("245")["status"] == "temporarily_unavailable"
+    assert explainer.last_error == "groq_http_429"
+    assert set(explainer.last_timing) == {"retrieval_ms", "groq_ms"}

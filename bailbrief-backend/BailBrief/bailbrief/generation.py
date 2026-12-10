@@ -16,7 +16,7 @@ from threading import BoundedSemaphore, Lock
 from time import perf_counter, sleep
 
 from dotenv import dotenv_values
-from groq import APIConnectionError, APIStatusError, Groq, GroqError
+from groq import APIConnectionError, APIStatusError, APITimeoutError, Groq, GroqError
 
 from .catalog import CATALOG_NAME, open_catalog
 from .embeddings import MODEL_DIR
@@ -329,6 +329,7 @@ class Explainer:
         # The reason code of the latest failed explanation (never the key or the prompt),
         # shown on /health so a hosted deploy can be diagnosed without reading logs.
         self.last_error: str | None = None
+        self.last_timing: dict | None = None
         self.in_flight = BoundedSemaphore(settings.max_in_flight)
 
     def __enter__(self):
@@ -346,10 +347,11 @@ class Explainer:
                 self.client = Groq(
                     api_key=self.settings.api_key, base_url="https://api.groq.com", max_retries=0,
                 )
-        delay = 0.0
+        delay, last_failure = 0.0, "deadline_exhausted"
         for attempt in range(2):
             if deadline - perf_counter() <= delay:
-                raise GenerationUnavailable("deadline_exhausted")
+                # Name the real cause: Groq asked us to wait longer than the time left.
+                raise GenerationUnavailable(last_failure)
             if delay:
                 sleep(delay)
             remaining = deadline - perf_counter()
@@ -370,6 +372,13 @@ class Explainer:
                 if attempt or not (error.status_code in (408, 429) or 500 <= error.status_code < 600):
                     raise GenerationUnavailable(f"groq_http_{error.status_code}") from None
                 delay = retry_delay(error.response.headers)
+                last_failure = f"groq_http_{error.status_code}"
+                continue
+            except APITimeoutError:
+                # Groq did not answer in time; retry once only if time is left.
+                if attempt:
+                    raise GenerationUnavailable("groq_timeout") from None
+                delay, last_failure = 0.2, "groq_timeout"
                 continue
             except APIConnectionError:
                 if attempt:
@@ -398,7 +407,8 @@ class Explainer:
         raise GenerationUnavailable("groq_request_failed")
 
     def explain(self, question: str) -> dict:
-        deadline = perf_counter() + self.settings.timeout
+        started = perf_counter()
+        timing: dict = {}
         try:
             question = normalize_question(question)
         except ValueError as error:
@@ -446,7 +456,15 @@ class Explainer:
             cached = self.cache.get(cache_key)
             if cached is not None:
                 return {**json.loads(cached), **related}
-            draft = self._request(payload, deadline)
+            # Retrieval runs on the local CPU and is bounded on its own, so it must not eat
+            # the Groq time limit (a slow free-tier CPU could otherwise use all of it).
+            groq_started = perf_counter()
+            timing["retrieval_ms"] = round((groq_started - started) * 1000)
+            try:
+                draft = self._request(payload, groq_started + self.settings.timeout)
+            finally:
+                timing["groq_ms"] = round((perf_counter() - groq_started) * 1000)
+                self.last_timing = timing
             result = validate_draft(draft, reference, intent, selected)
             if result["status"] == "ok":
                 # Only verified answers are cached, so a bad draft is retried next time.
