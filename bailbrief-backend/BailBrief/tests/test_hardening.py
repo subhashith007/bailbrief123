@@ -73,7 +73,10 @@ def test_resolve_static_rejects_symlink_escape(tmp_path):
     root = tmp_path / "site"
     root.mkdir()
     (tmp_path / "secret.js").write_text("x", encoding="utf-8")
-    (root / "link.js").symlink_to(tmp_path / "secret.js")
+    try:
+        (root / "link.js").symlink_to(tmp_path / "secret.js")
+    except OSError:
+        pytest.skip("Creating symlinks needs Developer Mode or admin rights on Windows.")
     assert resolve_static(root, "link.js") is None
 
 
@@ -322,3 +325,18 @@ def test_extracted_order_becomes_dataset_record():
     assert set(record) <= set(FIELDS) and record["region"] == "Delhi" and record["case_title"] == "A PERSON Vs STATE"
     assert to_record("2001", raw, {**data, "bail_outcome": "Other"}) is None
     assert to_record("2001", raw, {**data, "is_bail_decision": False}) is None
+
+
+def test_masks_names_in_court_caption_layout():
+    text = (
+        "IN THE HIGH COURT OF DELHI AT NEW DELHI\nBAIL APPLN. 66/2023\n1. Ramesh Kumar Singh ..... Applicant No. 1\nSURESH YADAV\n"
+        "R/o 45, Laxmi Nagar, Delhi                     ..... Applicant\n"
+        "Through: Mr. Anil Sharma, Advocate\nVersus\n"
+        "STATE (NCT OF DELHI)                           ..... Respondent\nORDER\n"
+        "1. Suresh was arrested on 01.02.2022 and Yadav has been in custody for over a year.\n"
+        "2. Ramesh was also arrested. Bail is granted."
+    )
+    masked = anonymize_uploaded_text(text)
+    for secret in ("SURESH", "Suresh", "Yadav", "Ramesh", "Anil", "Laxmi Nagar"):
+        assert secret not in masked, secret
+    assert "STATE (NCT OF DELHI)" in masked and "Bail is granted" in masked

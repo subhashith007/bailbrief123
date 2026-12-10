@@ -197,6 +197,35 @@ def _clean_person(candidate: str) -> str | None:
     return name
 
 
+CAPTION_ROLE_LINE = re.compile(r"(?:\.{2,}|…|-{2,}|:)\s*(?:the\s+)?(?:applicants?|petitioners?|appellants?|accused)(?:\(s\))?(?:\s+no\.?\s*\d+)?\s*$", re.I)
+CAPTION_SKIP = re.compile(r"^\s*(?:r\s*/\s*o|s\s*/\s*o|d\s*/\s*o|w\s*/\s*o|through|address|aged?|in\s+the|bail|crl|criminal|case|fir|no\.|versus|vs\.?)\b", re.I)
+
+
+def caption_party_names(text: str) -> set[str]:
+    """Names in a court caption block, such as "Ramesh Kumar ..... Applicant"."""
+    names: set[str] = set()
+    lines = text.splitlines()
+    for index, line in enumerate(lines):
+        if not CAPTION_ROLE_LINE.search(line):
+            continue
+        for back in range(index, max(-1, index - 4), -1):
+            candidate_line = lines[back].strip()
+            if back < index and (not candidate_line or CAPTION_ROLE_LINE.search(candidate_line)):
+                break
+            if CAPTION_SKIP.match(candidate_line):
+                continue
+            head = CAPTION_ROLE_LINE.split(candidate_line)[0]
+            head = re.split(r"\s+(?:[SDW]\s*/\s*[Oo]|son\s+of|daughter\s+of|wife\s+of|aged?)\b|[,(]", head, maxsplit=1)[0]
+            head = re.sub(r"^(?:\d+\.\s*)?(?:(?:Mr|Mrs|Ms|Shri|Sri|Smt|Dr)\.?\s+)*", "", head).strip(" .")
+            match = re.fullmatch(r"[A-Za-z][A-Za-z'.-]+(?:\s+[A-Za-z][A-Za-z'.-]+){0,4}", head)
+            if match and head.casefold() not in NAME_STOPWORDS and not re.search(
+                r"\b(?:state|union|government|police|directorate|bureau|agency|investigation|nct)\b", head, re.I
+            ):
+                names.add(head)
+                break
+    return names
+
+
 def detect_other_people(text: str) -> tuple[set[str], set[str]]:
     """Find names of relatives, victims, witnesses (first set) and counsel (second set)."""
     others: set[str] = set()
@@ -237,6 +266,13 @@ def anonymize_uploaded_text(raw_text: str) -> str:
 
     for role_parts in role_names(text):
         detected_names.add(" ".join(role_parts))
+
+    for name in caption_party_names(text):
+        detected_names.add(name)
+        # Single-word parts (first name, surname) also identify the person in the order body.
+        for part in name.split():
+            if len(part) > 3 and part.casefold() not in NAME_STOPWORDS:
+                detected_names.add(part)
 
     other_names, counsel_names = detect_other_people(text)
     counsel_names -= detected_names
