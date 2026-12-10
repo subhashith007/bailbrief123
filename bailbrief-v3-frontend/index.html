@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>BailBrief: Indian bail judgments, explained in plain language</title>
+  <meta name="description" content="BailBrief reads Indian bail judgments and explains the facts, the legal issues and the court's reasoning in plain English, with every point linked to its source passage.">
+  <meta name="theme-color" content="#14100d">
+  <meta property="og:title" content="BailBrief: bail judgments, explained">
+  <meta property="og:description" content="Understand why bail was granted or refused, in plain language, grounded in the judgment.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314100d'/%3E%3Cpath d='M32 13v35M19 20h26M19 20l-7 13h14zM45 20l-7 13h14zM24 50h16' fill='none' stroke='%23d9a55b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="preload" href="./assets/fonts/cormorant-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="./assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./assets/styles.css">
+  <script type="module" src="./assets/app.js"></script>
+</head>
+<body class="is-landing">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Persistent photo stage: real court photographs with depth, on every page -->
+  <div class="stage" id="stage" aria-hidden="true">
+    <canvas id="photo-stage"></canvas>
+    <div class="stage-fallback" id="stage-fallback"></div>
+    <div class="stage-shade"></div>
+  </div>
+  <div class="curtain" id="curtain" aria-hidden="true"><span id="curtain-label"></span></div>
+
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-mark">
+      <svg viewBox="0 0 48 48"><path d="M24 6v32M12 12h24M12 12l-6 12h12zM36 12l-6 12h12zM17 42h14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+    <p id="loader-text">Entering the court</p>
+    <div class="loader-bar"><span id="loader-bar"></span></div>
+  </div>
+
+  <header class="nav" id="nav">
+    <a class="wordmark" href="#/" aria-label="BailBrief home">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4v21M8 8h16M8 8l-4.5 8.5h9zM24 8l-4.5 8.5h9zM11 28h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>BailBrief</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#/explain" data-route="explain">Explain</a>
+      <a href="#/library" data-route="library">Case library</a>
+      <a href="#/compare" data-route="compare">Compare</a>
+      <a href="#/insights" data-route="insights">Insights</a>
+      <a href="#/guide" data-route="guide">Bail guide</a>
+      <a href="#/about" data-route="about">Method</a>
+      <a href="#/credits" data-route="credits">Photo credits</a>
+    </nav>
+    <button class="motion-toggle" type="button" data-motion-toggle title="Turn animation on or off"><i aria-hidden="true"></i><span>Motion on</span></button>
+    <a class="nav-cta" href="#/explain">Explain a judgment</a>
+    <button class="nav-menu" id="nav-menu" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu"><span></span><span></span></button>
+  </header>
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <a href="#/explain">Explain</a><a href="#/library">Case library</a><a href="#/compare">Compare</a><a href="#/insights">Insights</a><a href="#/guide">Bail guide</a><a href="#/about">Method</a><a href="#/credits">Photo credits</a>
+    <button class="motion-toggle" type="button" data-motion-toggle title="Turn animation on or off"><i aria-hidden="true"></i><span>Motion on</span></button>
+  </div>
+
+  <main id="main" tabindex="-1">
+    <!-- ================= LANDING ================= -->
+    <div class="route" data-view="home">
+      <!-- 1. Hero: the camera pushes into the Supreme Court as you scroll -->
+      <section class="hero" id="hero">
+        <div class="hero-pin">
+          <div class="hero-inner">
+            <p class="hero-kicker"><span lang="hi">न्याय, सरल भाषा में</span><span class="rule"></span>Justice, in plain language</p>
+            <h1 class="hero-title" id="hero-title">
+              <span class="line"><span>Every bail order</span></span>
+              <span class="line"><span>has a reason.</span></span>
+              <span class="line"><span><em>Read it clearly.</em></span></span>
+            </h1>
+            <div class="hero-row">
+              <p class="hero-sub">BailBrief reads Indian bail judgments and explains the facts, the legal question and the court’s reasoning in plain English. Every line links back to the passage it came from.</p>
+              <div class="hero-actions">
+                <a class="btn btn-gold" href="#/explain" data-cursor="Begin">Explain a judgment</a>
+                <a class="btn btn-glass" href="#/library">Browse the cases</a>
+              </div>
+            </div>
+          </div>
+          <div class="hero-foot">
+            <nav class="hero-features" aria-label="What you can do">
+              <a href="#/explain" data-cursor="Open"><span>01</span><strong>Explain</strong><em>Ask about a judgment or upload one</em></a>
+              <a href="#/library" data-cursor="Open"><span>02</span><strong>Case library</strong><em>Search and filter every case</em></a>
+              <a href="#/compare" data-cursor="Open"><span>03</span><strong>Compare</strong><em>Two decisions side by side</em></a>
+              <a href="#/insights" data-cursor="Open"><span>04</span><strong>Insights</strong><em>What the index shows</em></a>
+              <a href="#/guide" data-cursor="Open"><span>05</span><strong>Bail guide</strong><em>Kinds of bail and key terms</em></a>
+            </nav>
+            <p class="photo-cap" id="photo-cap"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Manifesto: words light up with scroll -->
+      <section class="manifesto" id="manifesto">
+        <div class="wrap">
+          <p class="eyebrow light">Why this exists</p>
+          <p class="manifesto-text" id="manifesto-text">A bail order decides whether a person goes home or stays in custody. It is written for judges and lawyers, in long paragraphs of legal language. BailBrief turns it into something a family, a student or a journalist can read in five minutes, without losing what the court actually said.</p>
+        </div>
+      </section>
+
+      <!-- 3. The courts: horizontal journey; the background photo follows the card in view -->
+      <section class="courts" id="courts">
+        <div class="courts-pin">
+          <div class="courts-head wrap">
+            <p class="eyebrow light">The courts in the index</p>
+            <h2 class="display light reveal-title">Judgments from the courts that shaped Indian bail law.</h2>
+          </div>
+          <div class="courts-track" id="courts-track"></div>
+          <div class="courts-progress"><span id="courts-bar"></span></div>
+        </div>
+      </section>
+
+      <!-- 4. Ask -->
+      <section class="ask-strip" id="ask-strip">
+        <div class="wrap ask-inner">
+          <p class="eyebrow light">Ask in your own words</p>
+          <h2 class="display light huge reveal-title">What would you like to understand?</h2>
+          <form class="quick-ask" id="quick-ask" data-reveal>
+            <label class="sr-only" for="quick-q">Your question</label>
+            <input id="quick-q" type="text" placeholder="Why was bail refused in case 245?" autocomplete="off">
+            <button class="btn btn-gold" type="submit">Explain</button>
+          </form>
+          <div class="quick-chips" id="quick-chips" data-reveal></div>
+        </div>
+      </section>
+
+      <!-- 5. Process: pinned, steps advance with scroll -->
+      <section class="process" id="process">
+        <div class="process-pin wrap">
+          <div class="process-lead">
+            <p class="eyebrow light">How a brief is made</p>
+            <h2 class="display light">From forty pages of legal text to a reading you can trust.</h2>
+            <div class="process-count"><span id="process-num">01</span><i></i><span>03</span></div>
+          </div>
+          <ol class="process-steps" id="process-steps">
+            <li class="is-on"><span class="num">I</span><h3>The record is found</h3><p>Your question is matched to the right judgment in the index, or to the order you upload.</p></li>
+            <li><span class="num">II</span><h3>The reasoning is laid out</h3><p>Facts, the legal issue, both sides’ arguments and the court’s reasons are set out in nine short sections.</p></li>
+            <li><span class="num">III</span><h3>Every line is sourced</h3><p>Each section opens the passage it was drawn from, so you can check the words yourself.</p></li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- 6. Numbers -->
+      <section class="numbers">
+        <div class="wrap">
+          <p class="eyebrow light">Inside the index</p>
+          <div class="numbers-grid" id="numbers-grid"></div>
+          <a class="link-gold" href="#/insights">Explore the insights →</a>
+        </div>
+      </section>
+
+      <!-- 7. Featured -->
+      <section class="featured">
+        <div class="wrap">
+          <div class="featured-head">
+            <div><p class="eyebrow light">Start with a case</p><h2 class="display light reveal-title">Recently explained</h2></div>
+            <a class="link-gold" href="#/library">All cases →</a>
+          </div>
+          <div class="featured-grid" id="featured-grid"></div>
+        </div>
+      </section>
+
+      <!-- 8. Promise -->
+      <section class="promise">
+        <div class="wrap promise-grid">
+          <h2 class="display light reveal-title">What BailBrief will not do.</h2>
+          <ul>
+            <li data-reveal><strong>Give personal legal advice.</strong> It explains past decisions. For your own matter, speak to a lawyer, or call the free legal aid helpline <a href="tel:15100">15100</a> (NALSA).</li>
+            <li data-reveal><strong>Predict an outcome.</strong> One decision cannot tell you what another court will do.</li>
+            <li data-reveal><strong>Invent a case.</strong> If a judgment is not in the index, you will be told so.</li>
+          </ul>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================= APP VIEWS ================= -->
+    <div class="route app" data-view="explain" hidden></div>
+    <div class="route app" data-view="library" hidden></div>
+    <div class="route app" data-view="case" hidden></div>
+    <div class="route app" data-view="compare" hidden></div>
+    <div class="route app" data-view="insights" hidden></div>
+    <div class="route app" data-view="guide" hidden></div>
+    <div class="route app" data-view="about" hidden></div>
+    <div class="route app" data-view="credits" hidden></div>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-giant" aria-hidden="true">BailBrief</div>
+    <div class="wrap footer-grid">
+      <div>
+        <a class="wordmark" href="#/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4v21M8 8h16M8 8l-4.5 8.5h9zM24 8l-4.5 8.5h9zM11 28h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>BailBrief</span></a>
+        <p class="footer-note">An educational tool for citizens and law students. It is not legal advice and is not affiliated with any court.</p>
+      </div>
+      <div class="footer-links">
+        <a href="#/explain">Explain</a><a href="#/library">Case library</a><a href="#/insights">Insights</a><a href="#/guide">Bail guide</a><a href="#/about">Method &amp; data</a><a href="#/credits">Photo credits</a>
+      </div>
+      <p class="footer-credit">Case data: IndianBailJudgments-1200 by Sneha Deshmukh and Prathmesh Kamble, CC BY 4.0. <span class="status" id="status"><i></i><span id="status-text">Connecting…</span></span></p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <dialog class="drawer" id="drawer" aria-labelledby="drawer-title">
+    <div class="drawer-head">
+      <div><p class="eyebrow">Source passage</p><h2 id="drawer-title">Source</h2></div>
+      <button class="icon-btn" type="button" id="drawer-close" aria-label="Close source">
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </dialog>
+</body>
+</html>

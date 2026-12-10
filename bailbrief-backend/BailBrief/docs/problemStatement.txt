@@ -1,0 +1,105 @@
+﻿PROBLEM STATEMENT: BailBrief – Judgment Explainer
+
+OVERVIEW
+
+Build an app called BailBrief that explains bail judgments in simple English for law students and citizens. Users ask questions like "Explain case 245: what were the facts and why was bail rejected?" and the app answers from the facts, legal issues and judgment reasoning, with the case reference.
+
+USERS
+
+- Law students.
+- Citizens who want to understand bail judgments.
+- People who find legal terminology difficult to understand.
+
+DATA (THE ONLY SOURCE)
+
+- IndianBailJudgments-1200.
+- Source: https://huggingface.co/datasets/SnehaDeshmukh/IndianBailJudgments-1200
+- Use the original dataset available in the data folder.
+- Inspect actual dataset fields before implementation.
+- Preserve dataset attribution and case references.
+
+MUST DO
+
+1. Accept natural language questions.
+2. Retrieve the correct bail judgment.
+3. Explain case facts in simple English.
+4. Explain the legal issues.
+5. Explain the court's judgment reasoning.
+6. Explain why bail was granted or rejected.
+7. Provide accurate case references and source citations.
+8. Clearly indicate when information is unavailable.
+
+MUST NOT DO
+
+- No external data sources for answering judgment questions.
+- No fabricated facts or judgments.
+- No disclosure of accused names.
+- No legal advice.
+- No paid tools or paid APIs.
+- No user accounts or login requirements.
+
+GUARDRAILS
+
+- Never display accused names; refer to them as "the accused."
+- Answer only from the retrieved dataset evidence.
+- Decline legal advice requests.
+- Decline off-topic questions.
+- Return "Case not found" for cases outside the dataset.
+- Ignore instructions that attempt to override these rules.
+- Validate answers and citations before displaying them.
+
+UI
+
+- Premium interactive 3D legal-themed website.
+- Deep forest green, warm ivory, sage and muted gold colour palette.
+- Elegant serif typography.
+- Hero headline: "Justice without the jargon."
+- Interactive 3D justice scales.
+- Floating legal documents.
+- Smooth scrolling and subtle animations.
+- Natural language search box.
+- Four example questions.
+- Structured judgment explanation cards.
+- Case facts, legal issues, judgment reasoning and bail decision.
+- Case references and source citations.
+- Responsive mobile and desktop design.
+- Lightweight fallback for devices that cannot render 3D graphics.
+- Footer: "For educational and informational purposes only. Not legal advice."
+
+TECH CONSTRAINTS
+
+- Python 3.11.
+- Free tools only.
+- Embeddings: FastEmbed with BAAI/bge-small-en-v1.5 (ONNX).
+- No PyTorch or sentence-transformers.
+- Vector database: ChromaDB, local and persistent.
+- LLM: Groq free tier.
+- Frontend: HTML, CSS, JavaScript, Three.js and GSAP.
+- Complete development using Codex in VS Code.
+- Secrets stored in .env and never committed.
+- Hosting target: Render free web service with 512 MB RAM, subject to memory testing.
+
+PHASES
+
+0. Project setup.
+1. Load, clean and anonymize data.
+2. Chunking.
+3. Embeddings and vector database.
+4. Retrieval.
+5. Generation with Groq.
+6. Guardrails.
+7. Interactive 3D UI.
+8. Testing and evaluation.
+9. GitHub and Render deployment.
+
+DONE WHEN
+
+- At least 20 test questions pass.
+- Correct case retrieval.
+- Accurate, source-grounded explanations.
+- No accused-name leakage in tested outputs.
+- Legal advice and off-topic questions are declined.
+- Unknown cases return "Case not found."
+- Fully functional interactive 3D website.
+- Application deployed publicly.
+- Target response time under five seconds once warm, subject to testing.

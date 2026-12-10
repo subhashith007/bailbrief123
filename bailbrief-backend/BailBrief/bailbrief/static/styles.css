@@ -1,0 +1,38 @@
+:root {
+  color-scheme: light;
+  color: #173a2d;
+  background: #f8f4e8;
+  font-family: Georgia, "Times New Roman", serif;
+}
+
+body {
+  box-sizing: border-box;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  max-width: 70rem;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 1.5rem clamp(1rem, 5vw, 4rem);
+}
+
+header {
+  border-bottom: 1px solid #a78953;
+  font-size: 1.25rem;
+  font-weight: bold;
+}
+
+main {
+  align-self: center;
+  padding: 3rem 0;
+}
+
+h1 {
+  max-width: 15ch;
+  margin: 0 0 1rem;
+  font-size: clamp(2.75rem, 8vw, 6rem);
+  line-height: 1;
+}
+
+footer {
+  border-top: 1px solid #a8b5a0;
+}

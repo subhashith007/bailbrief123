@@ -1,0 +1,50 @@
+services:
+  - type: web
+    name: bailbrief
+    runtime: python
+    plan: free
+    rootDir: .
+    # Builds the real 1,200-case index during deploy (see bailbrief/prepare_deploy.py).
+    buildCommand: bash scripts/render_build.sh
+    startCommand: gunicorn --chdir bailbrief-backend/BailBrief --workers 1 --threads 2 --timeout 60 --bind 0.0.0.0:$PORT "bailbrief.api:create_app()"
+    healthCheckPath: /health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      - key: BAILBRIEF_LOG_LEVEL
+        value: INFO
+      - key: BAILBRIEF_BUNDLE_DIR
+        value: artifacts/bundle
+      - key: BAILBRIEF_MODEL_DIR
+        value: artifacts/models/bge-small-en-v1.5
+      # /health returns 503 if the index is missing, so a broken deploy never goes live.
+      - key: BAILBRIEF_REQUIRE_INDEX
+        value: "true"
+      # Render puts one proxy in front of the app; use the visitor's real IP for rate limits.
+      - key: BAILBRIEF_TRUSTED_PROXIES
+        value: "1"
+      - key: BAILBRIEF_SECURE_COOKIES
+        value: "true"
+      - key: BAILBRIEF_RATE_LIMIT_PER_MINUTE
+        value: "8"
+      - key: BAILBRIEF_RATE_LIMIT_PER_DAY
+        value: "200"
+      # Global cap on Groq calls across all visitors (answers + translations).
+      - key: BAILBRIEF_GROQ_CALLS_PER_MINUTE
+        value: "25"
+      - key: BAILBRIEF_GROQ_CALLS_PER_DAY
+        value: "1500"
+      - key: BAILBRIEF_GROQ_CACHE_TTL_SECONDS
+        value: "86400"
+      - key: BAILBRIEF_REQUEST_TIMEOUT_SECONDS
+        value: "8"
+      - key: BAILBRIEF_MAX_IN_FLIGHT_REQUESTS
+        value: "2"
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: ORT_NUM_THREADS
+        value: "1"
+      - key: GROQ_API_KEY
+        sync: false
+      - key: BAILBRIEF_GROQ_MODEL
+        value: openai/gpt-oss-20b

@@ -1,0 +1,21 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Raw dataset and generated artifacts (built during deploy)
+bailbrief-backend/BailBrief/data/
+bailbrief-backend/BailBrief/artifacts/
+bailbrief-backend/BailBrief/logs/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+
+# Local-only
+**/.venv/
+**/.pytest_cache/
+bailbrief-v3-frontend.bak-2026-12-09/
+

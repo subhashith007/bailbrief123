@@ -1,0 +1,25 @@
+IN THE HIGH COURT OF EXAMPLE STATE
+Bail Application No. 123 of 2024
+Applicant: Shri Ramesh Kumar
+Respondent: State of Example
+
+Facts:
+The applicant seeks regular bail under Section 439 of the Code of Criminal Procedure in FIR No. 45 of 2024 for offences under Sections 379 and 411 of the Indian Penal Code. The prosecution alleges that the applicant was found in possession of a stolen motorcycle.
+
+Custody timeline:
+The applicant has been in custody since 10.01.2024. The charge sheet has been filed and the investigation is complete.
+
+Applicant's grounds:
+The applicant has no previous criminal record, the recovery has already been made, and the trial is likely to take a long time.
+
+Prosecution objections:
+The prosecution opposes bail on the ground that the stolen property was recovered from the applicant, but does not dispute that he has no criminal antecedents.
+
+Issues:
+Whether the applicant should be released on regular bail when the investigation is complete and he has no criminal antecedents.
+
+Reasoning:
+The investigation is complete, the applicant has no criminal antecedents, and the offences are triable by a Magistrate. Further detention is not necessary.
+
+Order:
+The applicant is released on bail on furnishing a personal bond of Rs. 25,000 with one surety of the like amount. He shall not tamper with evidence and shall appear before the trial court on every date. The bail application is allowed.
