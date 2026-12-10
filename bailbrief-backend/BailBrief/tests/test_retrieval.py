@@ -59,7 +59,7 @@ def test_broad_court_query_asks_for_details(bundle, monkeypatch):
 
 @pytest.mark.parametrize(("distances", "expected"), [
     ([0.18], "ok"), ([0.18, 0.24], "ok"), ([0.31], "insufficient_evidence"),
-    ([0.18, 0.20], "clarification_needed"),
+    ([0.18, 0.20], "ok"),
 ])
 def test_semantic_thresholds_and_metadata(bundle, monkeypatch, distances, expected):
     query = "What did the Delhi High Court decide about bail on 6 September 2023?" if len(distances) == 1 else "Explain the decision after repeated delays."
@@ -84,6 +84,7 @@ def test_semantic_thresholds_and_metadata(bundle, monkeypatch, distances, expect
     if expected == "ok":
         assert result["case_reference"]["case_id"] == "0245"
         assert result["chunks"][0]["similarity"] == pytest.approx(0.82)
+        assert result["related_case_ids"] == (["0246"] if len(distances) > 1 else [])
     else:
         assert result["chunks"] == []
 
@@ -97,3 +98,22 @@ def test_semantic_failure_does_not_disable_exact_lookup(bundle, monkeypatch):
     monkeypatch.setattr(retriever, "_open_semantic", offline)
     assert retriever.retrieve("Explain whether the accused cooperated.")["status"] == "temporarily_unavailable"
     assert retriever.retrieve("245")["status"] == "ok"
+
+
+def test_near_tie_with_court_filter_still_asks_which_case(bundle, monkeypatch):
+    # A court in the question points at one judgment, so two equally close cases stay ambiguous.
+    query = "What did the Delhi High Court decide about repeated delays in the trial?"
+
+    class Embedder:
+        def embed(self, texts, batch_size):
+            return [[1.0] + [0.0] * 383]
+
+    class Collection:
+        def query(self, *, where, n_results, **kwargs):
+            ids = ["0245", "0246"]
+            return {"ids": [[f"{case_id}:bail_decision:1" for case_id in ids]],
+                    "metadatas": [[{"case_id": case_id} for case_id in ids]], "distances": [[0.18, 0.19]]}
+
+    retriever = Retriever(bundle)
+    monkeypatch.setattr(retriever, "_open_semantic", lambda: (bundle / CATALOG_NAME, Collection(), Embedder()))
+    assert retriever.retrieve(query)["status"] == "clarification_needed"

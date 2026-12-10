@@ -514,6 +514,18 @@ def _sample_case(identifier: str) -> dict | None:
     return None
 
 
+def related_note(related, case_id) -> str | None:
+    """Explain that a general question is answered from the closest case, and list near matches."""
+    others = [str(item) for item in (related or []) if str(item) != str(case_id)]
+    if not others:
+        return None
+    listed = ", ".join(f"case {item}" for item in others)
+    return (
+        f"Several judgments relate to this question. This answer explains the closest match (case {case_id}). "
+        f"Similar judgments: {listed}. Ask about one by its case number to see it."
+    )
+
+
 @dataclass
 class BailBriefService:
     """Facade coordinating the RAG pipeline, SQLite catalog, and temporary uploads."""
@@ -750,7 +762,10 @@ class BailBriefService:
                 case_id = rag_result["case_reference"]["case_id"]
                 record = self.get_case(case_id, owner)
                 if record is not None:
-                    return format_answer(record, selected_mode, rag_sections=rag_result.get("sections"))
+                    answer = format_answer(record, selected_mode, rag_sections=rag_result.get("sections"))
+                    if note := related_note(rag_result.get("related_case_ids"), case_id):
+                        answer["notice"] = note
+                    return answer
             if status in {"case_not_found", "insufficient_evidence"}:
                 return {
                     "kind": "case_not_found",
@@ -782,6 +797,8 @@ class BailBriefService:
                     if record is not None:
                         answer = format_answer(record, selected_mode)
                         answer["notice"] = "AI explanation is unavailable right now, so this shows the stored case summary."
+                        if note := related_note(retrieved.get("related_case_ids"), record.get("id")):
+                            answer["notice"] += " " + note
                         return answer
 
         # 4. An explicit case number can always be looked up directly.

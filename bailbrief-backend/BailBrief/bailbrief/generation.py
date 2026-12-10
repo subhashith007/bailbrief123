@@ -435,19 +435,20 @@ class Explainer:
                     f"The dataset lists no entries for {intent.focus_label} in this case.",
                     reference,
                 )
+            related = {"related_case_ids": list(result.get("related_case_ids") or [])}
             payload, selected = model_payload(reference["case_id"], intent, excerpts)
             if not selected:
                 return answer_response("information_unavailable", "The requested information is unavailable in the retrieved evidence.", reference)
             cache_key = TTLCache.key(self.settings.model, SYSTEM_PROMPT, payload)
             cached = self.cache.get(cache_key)
             if cached is not None:
-                return json.loads(cached)
+                return {**json.loads(cached), **related}
             draft = self._request(payload, deadline)
             result = validate_draft(draft, reference, intent, selected)
             if result["status"] == "ok":
                 # Only verified answers are cached, so a bad draft is retried next time.
                 self.cache.set(cache_key, json.dumps(result, ensure_ascii=False))
-            return result
+            return {**result, **related}
         except GenerationUnavailable as error:
             LOGGER.info("Generation unavailable (%s)", error)
             return answer_response("temporarily_unavailable", "Judgment explanation is temporarily unavailable.", reference)

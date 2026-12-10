@@ -29,6 +29,7 @@ from .ingestion import digest
 TOP_K = 20
 MAX_DISTANCE = 0.30
 MIN_CASE_GAP = 0.03
+MAX_RELATED = 3
 CASE_REFERENCE = re.compile(
     r"\bcases?(?P<cue>\s+(?:ids?|nos?|numbers?)\b\.?\s*[:#]?\s*|\s*[:#]\s*|\s+)"
     r"(?P<token>[+-]?\w[\w./-]*)", re.I,
@@ -273,8 +274,11 @@ class Retriever:
             return response("insufficient_evidence", "semantic", "No sufficiently close case matched. Try a more specific question.")
 
         best = hits[0]
+        related = list(dict.fromkeys(hit.case_id for hit in hits if hit.case_id != best.case_id))[:MAX_RELATED]
         other = next((hit for hit in hits if hit.case_id != best.case_id), None)
-        if other and other.distance - best.distance < MIN_CASE_GAP:
+        if other and other.distance - best.distance < MIN_CASE_GAP and (courts or decision_date):
+            # A court or date points at one particular judgment, so a near tie is a real ambiguity.
+            # A general topic question (no court or date) is answered from the closest case instead.
             return response("clarification_needed", "semantic", "Several cases match. Provide a case ID, court, or decision date.")
 
         with closing(open_catalog(catalog_path)) as catalog:
@@ -295,6 +299,7 @@ class Retriever:
             "ok", "semantic", "Case found.", case_reference=case_reference(case),
             case_similarity=1 - best.distance, chunks=select_evidence(case, rows, question, distances),
             unavailable_fields=json.loads(case["unavailable_fields_json"]),
+            related_case_ids=related,
         )
 
     def retrieve(self, question: str) -> dict:
