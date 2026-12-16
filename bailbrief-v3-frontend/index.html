@@ -12,6 +12,8 @@
   <link rel="apple-touch-icon" href="./assets/logo/bailbrief-logo-128.png">
   <link rel="preload" href="./assets/fonts/cormorant-500.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- The Motion on/off switch was removed; clear any old "off" choice so animations play. -->
+  <script>try { localStorage.removeItem("bb-motion"); } catch (e) {}</script>
   <link rel="stylesheet" href="./assets/styles.css">
   <link rel="stylesheet" href="./assets/assistant.css">
   <link rel="stylesheet" href="./assets/insights-dataset.css">
@@ -52,12 +54,10 @@
       <a href="#/insights" data-route="insights">Insights</a>
       <a href="#/guide" data-route="guide">Bail guide</a>
     </nav>
-    <button class="motion-toggle" type="button" data-motion-toggle title="Turn animation on or off"><i aria-hidden="true"></i><span>Motion on</span></button>
     <button class="nav-menu" id="nav-menu" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu"><span></span><span></span></button>
   </header>
   <div class="mobile-menu" id="mobile-menu" hidden>
     <a href="#/explain">Explain</a><a href="#/library">Case library</a><a href="#/compare">Compare</a><a href="#/insights">Insights</a><a href="#/guide">Bail guide</a>
-    <button class="motion-toggle" type="button" data-motion-toggle title="Turn animation on or off"><i aria-hidden="true"></i><span>Motion on</span></button>
   </div>
 
   <main id="main" tabindex="-1">
@@ -193,10 +193,7 @@
         <a class="wordmark" href="#/"><img class="bb-logo" src="./assets/logo/bailbrief-logo-128.png" alt="" width="34" height="34"><span>BailBrief</span></a>
         <p class="footer-note">An educational tool for citizens and law students. It is not legal advice and is not affiliated with any court.</p>
       </div>
-      <div class="footer-links">
-        <a href="#/explain">Explain</a><a href="#/library">Case library</a><a href="#/insights">Insights</a><a href="#/guide">Bail guide</a>
-      </div>
-      <p class="footer-credit">Case data: IndianBailJudgments-1200 by Sneha Deshmukh and Prathmesh Kamble, CC BY 4.0. <span class="status" id="status"><i></i><span id="status-text">Connecting…</span></span></p>
+      <p class="footer-credit"><span class="status" id="status"><i></i><span id="status-text">Connecting…</span></span></p>
     </div>
   </footer>
 

@@ -42,7 +42,7 @@ import{a as O}from"./chunk-O2XFH626.js";async function rr(n,e={}){let t=await fe
       <span class="h-a">${e.title?`${k(e.title)}${e.outcome?` \xB7 ${k(ss(e.outcome))}`:""}`:"No matching case"}</span>
     </button></li>`).join("")}function Ta(){C("#reader",Ie).innerHTML=`
     <div class="reader-empty">
-      <div class="seal" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 6v32M12 12h24M12 12l-6 12h12zM36 12l-6 12h12zM17 42h14" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="seal" aria-hidden="true"><img class="bb-seal" src="./assets/logo/bailbrief-logo-128.png" alt=""></div>
       <h2>Your brief will appear here</h2>
       <p>Ask about a case number or a kind of bail. Each answer is laid out in nine short sections, and each one links to the passage it came from.</p>
       <div class="suggest-grid">${eu.map(([n,e])=>`<button type="button" class="suggest" data-ask="${k(e)}"><span>${k(n)}</span><i aria-hidden="true">\u2192</i></button>`).join("")}</div>

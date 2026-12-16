@@ -169,3 +169,20 @@ html.reduce-motion .lp-bg { transition-duration: .8s !important; }
 body:not(.is-landing) .lp-bg { display: none; }
 .lp { background: rgba(10,8,6,.45); backdrop-filter: none; }
 .lp-cards article, .lp-steps li { background: rgba(14,11,9,.55); backdrop-filter: blur(3px); }
+
+/* ---------- Landing: no menu, only the logo; the tabs appear inside the dashboard ---------- */
+body.is-landing .nav-links, body.is-landing .nav-nyra, body.is-landing .nav-menu, body.is-landing .mobile-menu { display: none !important; }
+.motion-toggle { display: none !important; }
+
+/* Explain page: the real logo in the empty "Your brief will appear here" seal */
+.seal .bb-seal { width: 100%; height: 100%; border-radius: 50%; display: block; object-fit: cover; }
+
+/* Bail guide: the list of bail kinds becomes a horizontal bar at the top */
+.guide-layout { display: block !important; }
+.guide-toc { display: block !important; position: static !important; margin: 0 0 28px; }
+.guide-toc ol { display: flex !important; flex-wrap: wrap; gap: 10px; }
+.guide-toc li { list-style: none; }
+.guide-toc a { display: inline-flex !important; align-items: center; gap: 8px; padding: 10px 16px !important; border: 1px solid var(--line) !important;
+  border-radius: 999px; background: var(--paper-2, transparent); white-space: nowrap; transition: border-color .2s, color .2s; }
+.guide-toc a:hover { border-color: var(--gold) !important; color: var(--gold-deep) !important; }
+.guide-toc a span { font-size: 14px !important; }

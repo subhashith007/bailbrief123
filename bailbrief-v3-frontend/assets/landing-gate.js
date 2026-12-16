@@ -93,6 +93,7 @@ const SECTIONS = `
       <div><strong>55</strong><span>courts across 28 states</span></div>
       <div><strong>1975–2025</strong><span>fifty years of decisions</span></div>
     </div>
+    <p class="lp-fine">Dataset: IndianBailJudgments-1200 by Sneha Deshmukh and Prathmesh Kamble, CC BY 4.0.</p>
   </div>
 </section>
 
