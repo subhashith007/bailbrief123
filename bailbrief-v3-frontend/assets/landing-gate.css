@@ -186,3 +186,6 @@ body.is-landing .nav-links, body.is-landing .nav-nyra, body.is-landing .nav-menu
   border-radius: 999px; background: var(--paper-2, transparent); white-space: nowrap; transition: border-color .2s, color .2s; }
 .guide-toc a:hover { border-color: var(--gold) !important; color: var(--gold-deep) !important; }
 .guide-toc a span { font-size: 14px !important; }
+
+/* Normal system cursor everywhere (the animated dot-and-ring cursor is turned off). */
+.cursor-dot, .cursor-ring { display: none !important; }
