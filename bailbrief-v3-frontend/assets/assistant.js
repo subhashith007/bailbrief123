@@ -22,9 +22,9 @@ const PAGES = {
 };
 
 const PAGE_HELP = {
-  home: "This is the BailBrief home page. It shows what BailBrief does, the courts in the index, and a quick question box.",
+  home: "This is the BailBrief welcome page. Swipe up with two fingers on your touchpad, or scroll, and I'll take you inside to the Explain page.",
   explain: "This is the Explain page. Type a question like why was bail refused in case 245, or upload a judgment, and BailBrief explains it in nine short sections, each linked to its source passage.",
-  library: "This is the Case library. You can search and filter every judgment in the index by court, year, outcome and bail type, then open any case.",
+  library: "This is the Case library. Part one, your recent searches, keeps the cases, questions and comparisons you opened on this device. Part two lists every case in our dataset. You can search both by case number, court or IPC section code.",
   case: "This is a case page. It shows the court, year, outcome and summary of one judgment. You can explain it in full or compare it with another case.",
   compare: "This is the Compare page. It puts two decisions side by side so you can see how the facts and reasons differ.",
   insights: "This is the Insights page. The top part counts the judgments loaded in the index. Below it, the original dataset section describes all 1,200 judgments: about 61 percent were granted bail, they come from 55 courts between 1975 and 2025, and there are charts by crime type, court, state, year, kind of bail and the most cited IPC sections.",
@@ -220,7 +220,7 @@ function build() {
   // A header button so the agent is easy to find.
   const navBtn = el("button", { class: "nav-nyra", type: "button", onclick: () => toggle(true) }, face(), el("span", {}, `Ask ${NAME}`));
   const nav = $("#nav");
-  if (nav) nav.insertBefore(navBtn, $(".nav-cta", nav) || null);
+  if (nav) nav.insertBefore(navBtn, $(".nav-cta", nav) || $("#nav-menu", nav) || null);
 
   refreshButtons();
   document.addEventListener("keydown", (e) => {
@@ -385,6 +385,7 @@ function summarise(step) {
 }
 
 async function runAgent(goal) {
+  window.dispatchEvent(new CustomEvent("bb:history", { detail: { type: "agent", q: goal } }));
   const card = el("div", { class: "nyra-agent" });
   const head = el("div", { class: "nyra-agent-head" }, el("span", { class: "nyra-dot" }), "Agent is planning…");
   const list = el("ol", { class: "nyra-steps" });
