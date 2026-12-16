@@ -27,7 +27,7 @@ const PAGE_HELP = {
   library: "This is the Case library. You can search and filter every judgment in the index by court, year, outcome and bail type, then open any case.",
   case: "This is a case page. It shows the court, year, outcome and summary of one judgment. You can explain it in full or compare it with another case.",
   compare: "This is the Compare page. It puts two decisions side by side so you can see how the facts and reasons differ.",
-  insights: "This is the Insights page. It shows charts about the index, like how often bail was granted and which courts appear most.",
+  insights: "This is the Insights page. The top part counts the judgments loaded in the index. Below it, the original dataset section describes all 1,200 judgments: about 61 percent were granted bail, they come from 55 courts between 1975 and 2025, and there are charts by crime type, court, state, year, kind of bail and the most cited IPC sections.",
   guide: "This is the Bail guide. It explains regular, anticipatory, default, interim, medical and special act bail, plus key legal terms.",
 };
 
@@ -197,8 +197,6 @@ function face() {
 
 function build() {
   ui.root = el("div", { class: "nyra", id: "nyra" });
-  ui.launcher = el("button", { class: "nyra-launch", type: "button", "aria-label": `Talk to ${NAME}, the BailBrief assistant`, onclick: () => toggle() },
-    face(), el("span", { class: "nyra-tip" }, `Hi! I'm ${NAME}. Tap to talk`));
   ui.log = el("div", { class: "nyra-log", "aria-live": "polite" });
   ui.live = el("div", { class: "nyra-live" });
   ui.input = el("input", { type: "text", placeholder: "Ask me, or tap the mic…", "aria-label": `Message ${NAME}`, autocomplete: "off" });
@@ -215,7 +213,8 @@ function build() {
       ui.agentBtn, ui.voiceBtn,
       el("button", { class: "nyra-icon", type: "button", "aria-label": "Close", onclick: () => toggle(false) }, "✕")),
     ui.log, chips, ui.live, form);
-  ui.root.append(ui.panel, ui.launcher);
+  // Only the "Ask Nyra" button in the header opens the panel (no floating corner button).
+  ui.root.append(ui.panel);
   document.body.append(ui.root);
 
   // A header button so the agent is easy to find.
@@ -443,8 +442,6 @@ async function runAgent(goal) {
 
 function start() {
   build();
-  setTimeout(() => ui.root.classList.add("show-tip"), 2500);
-  setTimeout(() => ui.root.classList.remove("show-tip"), 11000);
 }
 if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start);
 else start();

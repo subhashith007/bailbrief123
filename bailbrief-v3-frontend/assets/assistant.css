@@ -7,19 +7,6 @@
 .is-speaking .nyra-mouth { animation: nyra-talk .22s infinite alternate; transform-origin: 32px 44px; }
 @keyframes nyra-talk { from { transform: scaleY(.6); } to { transform: scaleY(1.9); } }
 
-.nyra-launch { position: relative; width: 66px; height: 66px; border-radius: 50%; border: 2px solid var(--gold, #d9a55b);
-  background: #1d1713; padding: 4px; cursor: pointer; box-shadow: 0 12px 30px rgba(0,0,0,.35);
-  transition: transform .2s ease; animation: nyra-float 3.2s ease-in-out infinite; }
-.nyra-launch:hover { transform: scale(1.06); }
-.nyra-launch:focus-visible { outline: 3px solid #ff8fab; outline-offset: 3px; }
-@keyframes nyra-float { 50% { translate: 0 -5px; } }
-.is-listening .nyra-launch, .is-speaking .nyra-launch { box-shadow: 0 0 0 6px rgba(255,143,171,.35), 0 12px 30px rgba(0,0,0,.35); }
-.nyra-tip { position: absolute; right: 78px; bottom: 16px; white-space: nowrap; background: #fffdf9; color: #1c1814;
-  font-size: 13px; padding: 8px 12px; border-radius: 14px 14px 4px 14px; box-shadow: 0 8px 22px rgba(0,0,0,.2);
-  opacity: 0; transform: translateX(8px); transition: .3s ease; pointer-events: none; }
-.show-tip:not(.is-open) .nyra-tip { opacity: 1; transform: none; }
-.is-open .nyra-launch { display: none; }
-
 .nyra-panel { width: min(400px, calc(100vw - 28px)); height: min(620px, calc(100vh - 110px)); display: flex; flex-direction: column;
   background: #fffdf9; color: #1c1814; border-radius: 22px; overflow: hidden; border: 1px solid #e7dfd3;
   box-shadow: 0 24px 60px rgba(20,16,13,.35); animation: nyra-pop .25s ease; }
@@ -76,11 +63,11 @@
   border: 1px solid rgba(217,165,91,.6); background: rgba(217,165,91,.12); color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
 .nav-nyra .nyra-face { width: 26px; height: 26px; }
 .nav-nyra:hover { background: rgba(217,165,91,.25); }
-@media (max-width: 900px) { .nav-nyra { display: none; } }
+@media (max-width: 900px) { .nav-nyra { margin-right: 6px; padding: 3px; } .nav-nyra > span:last-child { display: none; } }
 @media (max-width: 520px) {
   .nyra { right: 12px; bottom: 12px; }
   .nyra-panel { height: calc(100vh - 90px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .nyra-launch, .nyra-eyes, .is-speaking .nyra-mouth, .nyra-dot { animation: none; }
+  .nyra-eyes, .is-speaking .nyra-mouth, .nyra-dot { animation: none; }
 }
