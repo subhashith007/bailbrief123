@@ -22,7 +22,7 @@ const PAGES = {
 };
 
 const PAGE_HELP = {
-  home: "This is the BailBrief welcome page. Swipe up with two fingers on your touchpad, or scroll, and I'll take you inside to the Explain page.",
+  home: "This is the BailBrief welcome page. Scroll down to learn what BailBrief is, how RAG, the language model and the AI agent work, and what you can do here. At the end, keep scrolling or press Enter BailBrief to go inside.",
   explain: "This is the Explain page. Type a question like why was bail refused in case 245, or upload a judgment, and BailBrief explains it in nine short sections, each linked to its source passage.",
   library: "This is the Case library. Part one, your recent searches, keeps the cases, questions and comparisons you opened on this device. Part two lists every case in our dataset. You can search both by case number, court or IPC section code.",
   case: "This is a case page. It shows the court, year, outcome and summary of one judgment. You can explain it in full or compare it with another case.",
