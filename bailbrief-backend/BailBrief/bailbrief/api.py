@@ -8,6 +8,7 @@ from flask import Flask, g, jsonify, request, send_from_directory
 from werkzeug.exceptions import RequestEntityTooLarge
 from werkzeug.middleware.proxy_fix import ProxyFix
 
+from .agent import TOOL_SPECS, BailBriefAgent
 from .config import Config
 from .languages import DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES, pick_language
 from .ratelimit import RateLimiter
@@ -62,6 +63,8 @@ def create_app(test_config: dict | None = None) -> Flask:
     builtin_static = Path(__file__).resolve().parent / "static"
     service = BailBriefService.from_config(app.config)
     app.extensions["bailbrief_service"] = service
+    agent = BailBriefAgent(service)
+    app.extensions["bailbrief_agent"] = agent
     limiter = RateLimiter(
         per_minute=int(app.config["RATE_LIMIT_PER_MINUTE"]),
         per_day=int(app.config["RATE_LIMIT_PER_DAY"]),
@@ -163,6 +166,23 @@ def create_app(test_config: dict | None = None) -> Flask:
         question = payload.get("question", "")
         mode = payload.get("mode", "plain")
         return jsonify(service.ask(question, mode, owner=g.visitor, lang=requested_language(payload)))
+
+    @app.post("/api/agent")
+    def run_agent():
+        """Agentic AI: plan, call tools (search, read, explain, compare, stats, guide) and answer."""
+        if limited := rate_limited():
+            return limited
+        payload = request.get_json(silent=True)
+        if not isinstance(payload, dict):
+            return jsonify({"error": "Expected a JSON request body."}), 400
+        goal = payload.get("goal") or payload.get("question") or ""
+        if not isinstance(goal, str):
+            return jsonify({"error": "goal must be text."}), 400
+        return jsonify(agent.run(goal, owner=g.visitor, lang=requested_language(payload)))
+
+    @app.get("/api/agent/tools")
+    def agent_tools():
+        return jsonify([{"name": spec["name"], "description": spec["description"]} for spec in TOOL_SPECS])
 
     @app.post("/api/upload")
     def upload_judgment():
