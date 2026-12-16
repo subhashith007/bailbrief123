@@ -142,3 +142,30 @@ html.reduce-motion .gate-veiled .gate-gavel { animation-duration: 1.2s !importan
 html.reduce-motion .gate-strike .gate-ripple { animation-duration: 1.3s !important; }
 html.reduce-motion .gate-strike .gate-motto, html.reduce-motion .gate-strike .gate-sub { animation-duration: .9s !important; }
 html.reduce-motion .gate-leaving .route[data-view="home"], html.reduce-motion .gate-leaving .stage { transition-duration: .6s !important; }
+
+/* ---------- Final landing: photo + name only on the hero; Supreme Court watermark behind the sections ---------- */
+body.is-landing .hero-kicker, body.is-landing .hero-title, body.is-landing .hero-row,
+body.is-landing .hero-foot, body.is-landing .photo-cap, .gate-hint, .gate-pill, .lp-keep { display: none !important; }
+body.is-landing .hero-inner { display: none; }
+.lp-brand { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 18px; z-index: 2; pointer-events: none;
+  text-align: center; color: var(--ivory); }
+.lp-brand img { width: 88px; height: 88px; border-radius: 50%; box-shadow: 0 0 50px rgba(217,165,91,.35); opacity: 0; animation: lp-brand-in 1.2s .4s ease forwards; }
+.lp-brand h1 { margin: 0; font: 500 clamp(64px, 11vw, 168px)/.95 var(--display); letter-spacing: -.01em; text-shadow: 0 6px 40px rgba(0,0,0,.55);
+  opacity: 0; animation: lp-brand-in 1.4s .6s cubic-bezier(.2,.7,.2,1) forwards; }
+.lp-brand-rule { width: 0; height: 1px; background: var(--gold); animation: lp-rule 1.2s 1.2s ease forwards; }
+@keyframes lp-brand-in { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes lp-rule { to { width: 160px; } }
+html.reduce-motion .lp-brand img, html.reduce-motion .lp-brand h1 { animation-duration: 1.2s !important; }
+html.reduce-motion .lp-brand-rule { animation-duration: 1.2s !important; }
+
+.lp-bg { position: fixed; inset: 0; z-index: 1; pointer-events: none; opacity: 0; transition: opacity .8s ease, filter .8s ease;
+  background: url("./photos/sc.jpg") center / cover no-repeat; filter: brightness(.72); }
+.lp-bg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(rgba(10,8,6,.25), rgba(10,8,6,.55)); transition: background .8s ease; }
+.lp-bg.is-dark { filter: brightness(.5) saturate(.8); }
+.lp-bg.is-dark::after { background: linear-gradient(rgba(10,8,6,.55), rgba(10,8,6,.7)); }
+.lp-bg.is-on { opacity: 1; }
+html.reduce-motion .lp-bg { transition-duration: .8s !important; }
+.gate-leaving .lp-bg { transition: transform 1.6s cubic-bezier(.7,0,.2,1), filter 1.6s ease; transform: scale(1.25); filter: brightness(.35) blur(3px); }
+body:not(.is-landing) .lp-bg { display: none; }
+.lp { background: rgba(10,8,6,.45); backdrop-filter: none; }
+.lp-cards article, .lp-steps li { background: rgba(14,11,9,.55); backdrop-filter: blur(3px); }

@@ -4,7 +4,7 @@
  * The entry animation plays, then the main page (Explain) opens, when the visitor:
  *   - keeps scrolling at the very end of the landing page,
  *   - swipes up on a phone at the end of the page, or
- *   - clicks "Enter BailBrief" (always visible), or presses Enter at the end.
+ *   - clicks the "Enter BailBrief" button in the last section, or presses Enter at the end.
  * (Browsers cannot see three-finger touchpad gestures: Windows keeps them for itself.)
  */
 
@@ -115,7 +115,6 @@ const SECTIONS = `
     <img src="./assets/logo/bailbrief-logo-128.png" alt="" width="96" height="96">
     <h2 class="display light lp-h" id="lp-enter">Ready to read a judgment?</h2>
     <button type="button" class="btn btn-gold lp-enter-btn">Enter BailBrief</button>
-    <p class="lp-keep">or keep scrolling to enter</p>
   </div>
 </section>`;
 
@@ -124,17 +123,25 @@ function build() {
   if (!hero || document.querySelector(".lp")) return;
   hero.insertAdjacentHTML("afterend", SECTIONS);
 
-  const pill = document.createElement("button");
-  pill.type = "button";
-  pill.className = "gate-pill";
-  pill.innerHTML = `<img src="./assets/logo/bailbrief-logo-64.png" alt="" width="26" height="26"><span>Enter BailBrief</span><b aria-hidden="true">→</b>`;
-  document.body.append(pill);
+  // Hero: only the Supreme Court photo with the BailBrief name in the middle.
+  const brand = document.createElement("div");
+  brand.className = "lp-brand";
+  brand.innerHTML = `<img src="./assets/logo/bailbrief-logo-128.png" alt="" width="88" height="88"><h1>BailBrief</h1><span class="lp-brand-rule"></span>`;
+  document.querySelector(".hero-pin")?.append(brand);
 
-  const hint = document.createElement("div");
-  hint.className = "gate-hint";
-  hint.setAttribute("aria-hidden", "true");
-  hint.innerHTML = `<span class="gate-pad"><i></i><i></i></span><span>Scroll to learn more</span>`;
-  document.querySelector(".hero-pin")?.append(hint);
+  // The Supreme Court photo is the hero and stays behind the information sections as a dark watermark.
+  const bg = document.createElement("div");
+  bg.className = "lp-bg";
+  bg.setAttribute("aria-hidden", "true");
+  document.body.prepend(bg);
+  const fade = () => {
+    // Always the Supreme Court on the landing page: bright on the hero, darker behind the sections.
+    bg.classList.toggle("is-on", document.body.classList.contains("is-landing"));
+    bg.classList.toggle("is-dark", window.scrollY > window.innerHeight * 0.35);
+  };
+  window.addEventListener("scroll", fade, { passive: true });
+  window.addEventListener("hashchange", fade);
+  fade();
 
   const veil = document.createElement("div");
   veil.className = "gate-veil";
@@ -152,7 +159,7 @@ function build() {
     <p class="gate-sub">Truth alone triumphs</p>`;
   document.body.append(veil);
 
-  document.addEventListener("click", (e) => { if (e.target.closest(".gate-pill, .lp-enter-btn")) leave(); });
+  document.addEventListener("click", (e) => { if (e.target.closest(".lp-enter-btn")) leave(); });
 
   const io = new IntersectionObserver((entries) => entries.forEach((en) => {
     if (en.isIntersecting) { en.target.classList.add("is-in"); io.unobserve(en.target); }
