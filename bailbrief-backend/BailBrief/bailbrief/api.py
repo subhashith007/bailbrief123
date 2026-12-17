@@ -131,8 +131,10 @@ def create_app(test_config: dict | None = None) -> Flask:
 
     @app.get("/api/languages")
     def languages():
+        # Always offer every language: the server translates with Groq when a key is set, and
+        # otherwise the browser translates the English answer itself where it can.
         return jsonify({"default": DEFAULT_LANGUAGE, "languages": SUPPORTED_LANGUAGES,
-                        "translation_ready": service.translator.ready})
+                        "translation_ready": True, "server_translation": service.translator.ready})
 
     @app.get("/api/cases")
     def list_cases():

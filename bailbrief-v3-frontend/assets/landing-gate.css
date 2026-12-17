@@ -189,3 +189,15 @@ body.is-landing .nav-links, body.is-landing .nav-nyra, body.is-landing .nav-menu
 
 /* Normal system cursor everywhere (the animated dot-and-ring cursor is turned off). */
 .cursor-dot, .cursor-ring { display: none !important; }
+
+/* Explain page: the brief's "Sections" list becomes a horizontal bar above the sections */
+@media screen {
+  .brief-body { display: block !important; }
+  .brief-index { display: block !important; position: static !important; margin: 0 0 28px; }
+  .brief-index::before { margin-bottom: 10px !important; }
+  .brief-index ol { display: flex !important; flex-wrap: wrap; gap: 8px; }
+  .brief-index li { list-style: none; }
+  .brief-index a { display: inline-flex !important; align-items: center; gap: 6px; padding: 8px 14px !important; border: 1px solid var(--line);
+    border-radius: 999px; font-size: 13px !important; white-space: nowrap; }
+  .brief-index a:hover, .brief-index a.is-on { border-color: var(--gold); }
+}

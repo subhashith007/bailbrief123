@@ -340,7 +340,7 @@ class BailBriefAgent:
         if not ids and re.search(r"\bcompare\b", low):
             ids = [str(int(n)) for n in re.findall(r"\b(\d{1,5})\b", low)]
         topic = next((book for key, book in BAIL_TOPICS.items() if re.search(rf"\b{re.escape(key)}\b", low)), None)
-        wants_stats = re.search(r"\b(how many|percent|percentage|statistic|stats|rate|ratio|count|trend|most)\b", low)
+        wants_stats = re.search(r"\b(how many|how often|percent|percentage|statistic|stats|rate|ratio|count|trend|most)\b", low)
         wants_compare = re.search(r"\b(compare|comparison|versus|vs\.?|difference)\b", low)
         wants_guide = re.search(r"\b(what is|what's|meaning|define|explain)\b", low) and topic and not ids
         court = next((m for m in ("supreme", "delhi", "bombay", "madras", "calcutta", "allahabad", "kerala",

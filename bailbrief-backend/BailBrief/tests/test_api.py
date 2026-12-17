@@ -180,3 +180,19 @@ def test_upload_pdf_validation_anonymization_and_isolation(tmp_path):
 
     # Original SQLite dataset remained untouched
     assert digest(catalog_path) == catalog_digest_before
+
+
+def test_cleaned_dataset_is_used_before_the_index_is_built(tmp_path):
+    staging = tmp_path / "artifacts" / "staging"
+    staging.mkdir(parents=True)
+    rows = [
+        {"case_id": f"{n:04d}", "court": "Delhi High Court", "date": "2023-01-0%d" % n, "bail_outcome": "Granted",
+         "bail_type": "Regular", "facts": "Facts.", "summary": f"Summary {n}.", "ipc_sections": ["420"]}
+        for n in range(1, 8)
+    ]
+    (staging / "sanitized.jsonl").write_text("\n".join(json.dumps(r) for r in rows), encoding="utf-8")
+    client = create_app({"TESTING": True, "BUNDLE_DIR": str(tmp_path / "artifacts" / "bundle")}).test_client()
+    cases = client.get("/api/cases?limit=1200").get_json()
+    assert len(cases) == 7 and not any(c.get("demo") for c in cases)
+    assert client.get("/api/cases/3").get_json()["summary"] == "Summary 3."
+    assert client.get("/health").get_json()["indexed_cases"] == 7
