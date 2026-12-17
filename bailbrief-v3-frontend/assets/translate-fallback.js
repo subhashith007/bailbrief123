@@ -4,6 +4,8 @@
  * Translator, where available. Source passages stay in English, as on the server.
  */
 const realFetch = window.fetch.bind(window);
+// Never let the browser translator hold up an answer: give up and show English after this long.
+const withTimeout = (promise, ms) => Promise.race([promise, new Promise((resolve) => setTimeout(() => resolve(null), ms))]);
 const translators = new Map();
 
 async function translator(lang) {
@@ -11,13 +13,16 @@ async function translator(lang) {
   if (translators.has(lang)) return translators.get(lang);
   const make = (async () => {
     try {
-      const availability = await self.Translator.availability({ sourceLanguage: "en", targetLanguage: lang });
-      if (availability === "unavailable") return null;
-      return await self.Translator.create({ sourceLanguage: "en", targetLanguage: lang });
+      const availability = await withTimeout(self.Translator.availability({ sourceLanguage: "en", targetLanguage: lang }), 2000);
+      // Only use a language pack that is already on this device; a download can take minutes.
+      if (availability !== "available") return null;
+      return await withTimeout(self.Translator.create({ sourceLanguage: "en", targetLanguage: lang }), 3000);
     } catch { return null; }
   })();
   translators.set(lang, make);
-  return make;
+  const result = await make;
+  if (!result) translators.delete(lang);
+  return result;
 }
 
 async function localize(data) {
@@ -45,7 +50,7 @@ window.fetch = async (input, init) => {
   let data;
   try { data = await response.clone().json(); } catch { return response; }
   if (!data?.translationUnavailable || !data.requestedLang) return response;
-  const out = await localize(data);
+  const out = (await withTimeout(localize(data), 8000)) || data;
   if (out === data) return response;
   return new Response(JSON.stringify(out), { status: response.status, headers: { "Content-Type": "application/json" } });
 };
