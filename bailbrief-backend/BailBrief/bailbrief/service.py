@@ -585,9 +585,42 @@ class BailBriefService:
     def has_catalog(self) -> bool:
         return (self.bundle_dir / CATALOG_NAME).exists()
 
+    def _staging_rows(self) -> dict:
+        """Cleaned, anonymized cases from ingestion (artifacts/staging/sanitized.jsonl).
+
+        Used when the search index has not been built yet, so the Case library and
+        case-number lookups still show every case instead of the 5 demo examples.
+        """
+        path = self.bundle_dir.parent / "staging" / "sanitized.jsonl"
+        try:
+            stamp = path.stat().st_mtime
+        except OSError:
+            return {}
+        cached = getattr(self, "_staging_cache", None)
+        if cached and cached[0] == stamp:
+            return cached[1]
+        rows: dict = {}
+        try:
+            with path.open(encoding="utf-8") as stream:
+                for line in stream:
+                    if not line.strip():
+                        continue
+                    record = json.loads(line)
+                    case_id = str(record.get("case_id") or "")
+                    if case_id:
+                        rows[case_id] = {"case_id": case_id, "court": record.get("court"), "date": record.get("date"),
+                                         "fields_json": json.dumps(record, ensure_ascii=False)}
+        except (OSError, ValueError):
+            return {}
+        object.__setattr__(self, "_staging_cache", (stamp, rows))
+        return rows
+
+    def has_cases(self) -> bool:
+        return self.has_catalog() or bool(self._staging_rows())
+
     def case_count(self) -> int:
         if not self.has_catalog():
-            return 0
+            return len(self._staging_rows())
         try:
             with closing(open_catalog(self.bundle_dir / CATALOG_NAME)) as catalog:
                 return int(catalog.execute("SELECT COUNT(*) FROM cases").fetchone()[0])
@@ -640,6 +673,8 @@ class BailBriefService:
                     (limit,),
                 ).fetchall()
             records.extend(_map_catalog_row(row) for row in rows)
+        elif staged := self._staging_rows():
+            records.extend(_map_catalog_row(row) for row in sorted(staged.values(), key=lambda r: r["case_id"])[:limit])
         else:
             records.extend({**case, "demo": True} for case in SAMPLE_CASES)
         records.extend(self.uploads.list_all(owner))
@@ -666,6 +701,11 @@ class BailBriefService:
                 if row is not None:
                     return _map_catalog_row(row)
             return None
+
+        if staged := self._staging_rows():
+            digits = re.search(r"\d+", value)
+            row = staged.get(digits.group(0).zfill(4)) if digits else None
+            return _map_catalog_row(row) if row is not None else None
 
         return _sample_case(value)
 
@@ -699,7 +739,8 @@ class BailBriefService:
         if translated is None:
             result["translationUnavailable"] = True
             result["translationNote"] = (
-                f"{LANGUAGE_NAMES[lang]} translation is unavailable right now, so this answer is in English."
+                f"{LANGUAGE_NAMES[lang]} translation is unavailable right now, so this answer is in English. "
+                "Add a GROQ_API_KEY to the .env file to turn translation on."
             )
             return result
         sections = [dict(page) for page in result.get("sections") or []]
@@ -725,7 +766,7 @@ class BailBriefService:
         raw = str(question or "").strip()
         response = self._ask(raw, mode, owner, lang)
         response.setdefault("disclaimer", DISCLAIMER)
-        if not self.has_catalog():
+        if not self.has_cases():
             response.setdefault("notice", SAMPLE_NOTICE)
         return self.localize(response, lang)
 
@@ -763,7 +804,7 @@ class BailBriefService:
         except ValueError as exc:
             return {"kind": "off_topic", "title": "Invalid question", "message": str(exc)}
 
-        demo = not self.has_catalog()
+        demo = not self.has_cases()
         if advice_msg := decline_sensitive_request(normalized):
             return {
                 "kind": "legal_advice",

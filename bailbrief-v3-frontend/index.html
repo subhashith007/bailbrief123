@@ -8,11 +8,23 @@
   <meta name="theme-color" content="#14100d">
   <meta property="og:title" content="BailBrief: bail judgments, explained">
   <meta property="og:description" content="Understand why bail was granted or refused, in plain language, grounded in the judgment.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314100d'/%3E%3Cpath d='M32 13v35M19 20h26M19 20l-7 13h14zM45 20l-7 13h14zM24 50h16' fill='none' stroke='%23d9a55b' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+  <link rel="icon" type="image/png" href="./assets/logo/bailbrief-logo-64.png">
+  <link rel="apple-touch-icon" href="./assets/logo/bailbrief-logo-128.png">
   <link rel="preload" href="./assets/fonts/cormorant-500.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="./assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <!-- The Motion on/off switch was removed; clear any old "off" choice so animations play. -->
+  <script>try { localStorage.removeItem("bb-motion"); } catch (e) {}</script>
   <link rel="stylesheet" href="./assets/styles.css">
+  <link rel="stylesheet" href="./assets/assistant.css">
+  <link rel="stylesheet" href="./assets/insights-dataset.css">
+  <link rel="stylesheet" href="./assets/landing-gate.css">
+  <link rel="stylesheet" href="./assets/library-history.css">
+  <script src="./assets/translate-fallback.js"></script>
   <script type="module" src="./assets/app.js"></script>
+  <script type="module" src="./assets/assistant.js"></script>
+  <script type="module" src="./assets/insights-dataset.js"></script>
+  <script type="module" src="./assets/landing-gate.js"></script>
+  <script type="module" src="./assets/library-history.js"></script>
 </head>
 <body class="is-landing">
   <a class="skip" href="#main">Skip to content</a>
@@ -26,16 +38,14 @@
   <div class="curtain" id="curtain" aria-hidden="true"><span id="curtain-label"></span></div>
 
   <div class="loader" id="loader" aria-hidden="true">
-    <div class="loader-mark">
-      <svg viewBox="0 0 48 48"><path d="M24 6v32M12 12h24M12 12l-6 12h12zM36 12l-6 12h12zM17 42h14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </div>
+    <div class="loader-mark"><img src="./assets/logo/bailbrief-logo-128.png" alt="" width="72" height="72"></div>
     <p id="loader-text">Entering the court</p>
     <div class="loader-bar"><span id="loader-bar"></span></div>
   </div>
 
   <header class="nav" id="nav">
     <a class="wordmark" href="#/" aria-label="BailBrief home">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4v21M8 8h16M8 8l-4.5 8.5h9zM24 8l-4.5 8.5h9zM11 28h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <img class="bb-logo" src="./assets/logo/bailbrief-logo-128.png" alt="" width="34" height="34">
       <span>BailBrief</span>
     </a>
     <nav class="nav-links" aria-label="Main">
@@ -45,13 +55,10 @@
       <a href="#/insights" data-route="insights">Insights</a>
       <a href="#/guide" data-route="guide">Bail guide</a>
     </nav>
-    <button class="motion-toggle" type="button" data-motion-toggle title="Turn animation on or off"><i aria-hidden="true"></i><span>Motion on</span></button>
-    <a class="nav-cta" href="#/explain">Explain a judgment</a>
     <button class="nav-menu" id="nav-menu" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu"><span></span><span></span></button>
   </header>
   <div class="mobile-menu" id="mobile-menu" hidden>
     <a href="#/explain">Explain</a><a href="#/library">Case library</a><a href="#/compare">Compare</a><a href="#/insights">Insights</a><a href="#/guide">Bail guide</a>
-    <button class="motion-toggle" type="button" data-motion-toggle title="Turn animation on or off"><i aria-hidden="true"></i><span>Motion on</span></button>
   </div>
 
   <main id="main" tabindex="-1">
@@ -184,13 +191,10 @@
     <div class="footer-giant" aria-hidden="true">BailBrief</div>
     <div class="wrap footer-grid">
       <div>
-        <a class="wordmark" href="#/"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 4v21M8 8h16M8 8l-4.5 8.5h9zM24 8l-4.5 8.5h9zM11 28h10" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>BailBrief</span></a>
+        <a class="wordmark" href="#/"><img class="bb-logo" src="./assets/logo/bailbrief-logo-128.png" alt="" width="34" height="34"><span>BailBrief</span></a>
         <p class="footer-note">An educational tool for citizens and law students. It is not legal advice and is not affiliated with any court.</p>
       </div>
-      <div class="footer-links">
-        <a href="#/explain">Explain</a><a href="#/library">Case library</a><a href="#/insights">Insights</a><a href="#/guide">Bail guide</a>
-      </div>
-      <p class="footer-credit">Case data: IndianBailJudgments-1200 by Sneha Deshmukh and Prathmesh Kamble, CC BY 4.0. <span class="status" id="status"><i></i><span id="status-text">Connecting…</span></span></p>
+      <p class="footer-credit"><span class="status" id="status"><i></i><span id="status-text">Connecting…</span></span></p>
     </div>
   </footer>
 

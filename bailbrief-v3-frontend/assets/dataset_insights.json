@@ -1,0 +1,507 @@
+{
+ "name": "IndianBailJudgments-1200",
+ "credit": "Sneha Deshmukh and Prathmesh Kamble, CC BY 4.0",
+ "url": "https://huggingface.co/datasets/SnehaDeshmukh/IndianBailJudgments-1200",
+ "totals": {
+  "judgments": 1200,
+  "granted": 736,
+  "rejected": 464,
+  "grantedPercent": 61.3,
+  "courts": 55,
+  "states": 28,
+  "fields": 25,
+  "firstYear": 1975,
+  "lastYear": 2025,
+  "landmark": 147,
+  "cancellation": 116,
+  "parity": 341,
+  "biasFlag": 13,
+  "words": 148173
+ },
+ "byCrime": [
+  {
+   "label": "Narcotics",
+   "cases": 134,
+   "granted": 65,
+   "grantedPercent": 48.5
+  },
+  {
+   "label": "Theft or Robbery",
+   "cases": 128,
+   "granted": 67,
+   "grantedPercent": 52.3
+  },
+  {
+   "label": "Dowry Harassment",
+   "cases": 123,
+   "granted": 79,
+   "grantedPercent": 64.2
+  },
+  {
+   "label": "Sexual Offense",
+   "cases": 121,
+   "granted": 83,
+   "grantedPercent": 68.6
+  },
+  {
+   "label": "Fraud or Cheating",
+   "cases": 121,
+   "granted": 55,
+   "grantedPercent": 45.5
+  },
+  {
+   "label": "Cyber Crime",
+   "cases": 116,
+   "granted": 104,
+   "grantedPercent": 89.7
+  },
+  {
+   "label": "Extortion",
+   "cases": 106,
+   "granted": 68,
+   "grantedPercent": 64.2
+  },
+  {
+   "label": "Kidnapping",
+   "cases": 95,
+   "granted": 69,
+   "grantedPercent": 72.6
+  },
+  {
+   "label": "Murder",
+   "cases": 89,
+   "granted": 36,
+   "grantedPercent": 40.4
+  },
+  {
+   "label": "Others",
+   "cases": 75,
+   "granted": 40,
+   "grantedPercent": 53.3
+  },
+  {
+   "label": "Domestic Violence",
+   "cases": 72,
+   "granted": 58,
+   "grantedPercent": 80.6
+  },
+  {
+   "label": "Attempt to Murder",
+   "cases": 20,
+   "granted": 12,
+   "grantedPercent": 60.0
+  }
+ ],
+ "byCourt": [
+  {
+   "label": "Punjab and Haryana High Court",
+   "cases": 130,
+   "granted": 101,
+   "grantedPercent": 77.7
+  },
+  {
+   "label": "Patna High Court",
+   "cases": 119,
+   "granted": 68,
+   "grantedPercent": 57.1
+  },
+  {
+   "label": "Allahabad High Court",
+   "cases": 118,
+   "granted": 79,
+   "grantedPercent": 66.9
+  },
+  {
+   "label": "Karnataka High Court",
+   "cases": 113,
+   "granted": 72,
+   "grantedPercent": 63.7
+  },
+  {
+   "label": "Delhi High Court",
+   "cases": 109,
+   "granted": 52,
+   "grantedPercent": 47.7
+  },
+  {
+   "label": "Bombay High Court",
+   "cases": 105,
+   "granted": 73,
+   "grantedPercent": 69.5
+  },
+  {
+   "label": "Madhya Pradesh High Court",
+   "cases": 87,
+   "granted": 54,
+   "grantedPercent": 62.1
+  },
+  {
+   "label": "Jharkhand High Court",
+   "cases": 68,
+   "granted": 46,
+   "grantedPercent": 67.6
+  },
+  {
+   "label": "Gujarat High Court",
+   "cases": 48,
+   "granted": 23,
+   "grantedPercent": 47.9
+  },
+  {
+   "label": "Supreme Court of India",
+   "cases": 47,
+   "granted": 24,
+   "grantedPercent": 51.1
+  }
+ ],
+ "byRegion": [
+  {
+   "label": "Uttar Pradesh",
+   "cases": 130,
+   "granted": 84,
+   "grantedPercent": 64.6
+  },
+  {
+   "label": "Bihar",
+   "cases": 121,
+   "granted": 69,
+   "grantedPercent": 57.0
+  },
+  {
+   "label": "Karnataka",
+   "cases": 120,
+   "granted": 78,
+   "grantedPercent": 65.0
+  },
+  {
+   "label": "Delhi",
+   "cases": 119,
+   "granted": 56,
+   "grantedPercent": 47.1
+  },
+  {
+   "label": "Maharashtra",
+   "cases": 115,
+   "granted": 81,
+   "grantedPercent": 70.4
+  },
+  {
+   "label": "Punjab",
+   "cases": 100,
+   "granted": 81,
+   "grantedPercent": 81.0
+  },
+  {
+   "label": "Madhya Pradesh",
+   "cases": 99,
+   "granted": 60,
+   "grantedPercent": 60.6
+  },
+  {
+   "label": "Jharkhand",
+   "cases": 70,
+   "granted": 47,
+   "grantedPercent": 67.1
+  },
+  {
+   "label": "Gujarat",
+   "cases": 54,
+   "granted": 25,
+   "grantedPercent": 46.3
+  },
+  {
+   "label": "Himachal Pradesh",
+   "cases": 36,
+   "granted": 27,
+   "grantedPercent": 75.0
+  }
+ ],
+ "byBailType": [
+  {
+   "label": "Regular",
+   "cases": 906,
+   "granted": 552,
+   "grantedPercent": 60.9
+  },
+  {
+   "label": "Anticipatory",
+   "cases": 268,
+   "granted": 174,
+   "grantedPercent": 64.9
+  },
+  {
+   "label": "Interim",
+   "cases": 19,
+   "granted": 8,
+   "grantedPercent": 42.1
+  },
+  {
+   "label": "Not applicable",
+   "cases": 4,
+   "granted": 1,
+   "grantedPercent": 25.0
+  },
+  {
+   "label": "Others",
+   "cases": 2,
+   "granted": 1,
+   "grantedPercent": 50.0
+  },
+  {
+   "label": "Unknown",
+   "cases": 1,
+   "granted": 0,
+   "grantedPercent": 0.0
+  }
+ ],
+ "byGender": [
+  {
+   "label": "Male",
+   "cases": 1071,
+   "granted": 646,
+   "grantedPercent": 60.3
+  },
+  {
+   "label": "Female",
+   "cases": 123,
+   "granted": 86,
+   "grantedPercent": 69.9
+  },
+  {
+   "label": "Unknown",
+   "cases": 3,
+   "granted": 3,
+   "grantedPercent": 100.0
+  },
+  {
+   "label": "Multiple",
+   "cases": 3,
+   "granted": 1,
+   "grantedPercent": 33.3
+  }
+ ],
+ "byPriorCases": [
+  {
+   "label": "Unknown",
+   "cases": 583,
+   "granted": 360,
+   "grantedPercent": 61.7
+  },
+  {
+   "label": "Yes",
+   "cases": 401,
+   "granted": 202,
+   "grantedPercent": 50.4
+  },
+  {
+   "label": "No",
+   "cases": 216,
+   "granted": 174,
+   "grantedPercent": 80.6
+  }
+ ],
+ "byYear": [
+  {
+   "year": 2000,
+   "cases": 2
+  },
+  {
+   "year": 2001,
+   "cases": 3
+  },
+  {
+   "year": 2002,
+   "cases": 6
+  },
+  {
+   "year": 2003,
+   "cases": 4
+  },
+  {
+   "year": 2004,
+   "cases": 1
+  },
+  {
+   "year": 2005,
+   "cases": 6
+  },
+  {
+   "year": 2006,
+   "cases": 4
+  },
+  {
+   "year": 2007,
+   "cases": 10
+  },
+  {
+   "year": 2008,
+   "cases": 8
+  },
+  {
+   "year": 2009,
+   "cases": 7
+  },
+  {
+   "year": 2010,
+   "cases": 10
+  },
+  {
+   "year": 2011,
+   "cases": 12
+  },
+  {
+   "year": 2012,
+   "cases": 14
+  },
+  {
+   "year": 2013,
+   "cases": 8
+  },
+  {
+   "year": 2014,
+   "cases": 19
+  },
+  {
+   "year": 2015,
+   "cases": 20
+  },
+  {
+   "year": 2016,
+   "cases": 36
+  },
+  {
+   "year": 2017,
+   "cases": 34
+  },
+  {
+   "year": 2018,
+   "cases": 62
+  },
+  {
+   "year": 2019,
+   "cases": 49
+  },
+  {
+   "year": 2020,
+   "cases": 86
+  },
+  {
+   "year": 2021,
+   "cases": 114
+  },
+  {
+   "year": 2022,
+   "cases": 180
+  },
+  {
+   "year": 2023,
+   "cases": 127
+  },
+  {
+   "year": 2024,
+   "cases": 242
+  },
+  {
+   "year": 2025,
+   "cases": 89
+  }
+ ],
+ "before2000": 47,
+ "topIpc": [
+  {
+   "section": "120B",
+   "meaning": "Criminal conspiracy",
+   "cases": 360
+  },
+  {
+   "section": "34",
+   "meaning": "Common intention",
+   "cases": 305
+  },
+  {
+   "section": "420",
+   "meaning": "Cheating",
+   "cases": 224
+  },
+  {
+   "section": "506",
+   "meaning": "Criminal intimidation",
+   "cases": 170
+  },
+  {
+   "section": "471",
+   "meaning": "Using a forged document",
+   "cases": 159
+  },
+  {
+   "section": "498A",
+   "meaning": "Cruelty to a married woman",
+   "cases": 158
+  },
+  {
+   "section": "468",
+   "meaning": "Forgery for cheating",
+   "cases": 154
+  },
+  {
+   "section": "467",
+   "meaning": "Forgery of valuable security",
+   "cases": 144
+  },
+  {
+   "section": "302",
+   "meaning": "Murder",
+   "cases": 137
+  },
+  {
+   "section": "323",
+   "meaning": "Voluntarily causing hurt",
+   "cases": 130
+  }
+ ],
+ "fieldGroups": [
+  {
+   "group": "Case details",
+   "fields": [
+    "case title",
+    "court",
+    "date",
+    "judge",
+    "region",
+    "source file"
+   ]
+  },
+  {
+   "group": "The accusation",
+   "fields": [
+    "IPC sections",
+    "special laws",
+    "crime type",
+    "accused gender",
+    "prior cases"
+   ]
+  },
+  {
+   "group": "The decision",
+   "fields": [
+    "bail type",
+    "bail outcome",
+    "detailed outcome",
+    "bail cancellation case",
+    "landmark case"
+   ]
+  },
+  {
+   "group": "The reasoning",
+   "fields": [
+    "facts",
+    "legal issues",
+    "judgment reason",
+    "summary",
+    "legal principles discussed",
+    "parity argument used",
+    "bias flag"
+   ]
+  }
+ ]
+}

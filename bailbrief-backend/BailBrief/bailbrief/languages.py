@@ -7,10 +7,14 @@ always check the original. Questions typed in an Indian language are translated
 to English before the guardrails and retrieval run.
 """
 
+from concurrent.futures import ThreadPoolExecutor
 import json
 import logging
+import os
 import re
 from threading import Lock
+from urllib.parse import urlencode
+from urllib.request import Request, urlopen
 
 from .ratelimit import GroqBudget, TTLCache
 
@@ -68,6 +72,32 @@ def _schema(name: str, prop: str, kind: dict) -> dict:
     }}}
 
 
+FREE_TRANSLATE_URL = "https://translate.googleapis.com/translate_a/single"
+
+
+def free_translation_enabled() -> bool:
+    return os.environ.get("BAILBRIEF_FREE_TRANSLATE", "true").strip().lower() not in {"0", "false", "no", "off"}
+
+
+def free_translate(text: str, target: str, source: str = "en", timeout: float = 8.0) -> str | None:
+    """Keyless fallback used only when no GROQ_API_KEY is set (Google Translate's public web endpoint).
+
+    Best effort: it can be slow or rate-limited, and then the answer stays in English.
+    Turn it off with BAILBRIEF_FREE_TRANSLATE=false.
+    """
+    if not text.strip():
+        return text
+    url = FREE_TRANSLATE_URL + "?" + urlencode({"client": "gtx", "sl": source, "tl": target, "dt": "t", "q": text})
+    try:
+        with urlopen(Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=timeout) as response:
+            data = json.loads(response.read().decode("utf-8"))
+        out = "".join(part[0] for part in data[0] if part and part[0])
+        return out.strip() or None
+    except Exception as error:  # noqa: BLE001 - any failure keeps the English text
+        LOGGER.info("Free translation unavailable (%s)", type(error).__name__)
+        return None
+
+
 class Translator:
     """Groq-backed translation with caching and the shared Groq budget."""
 
@@ -82,6 +112,11 @@ class Translator:
     @property
     def ready(self) -> bool:
         return self.client is not None or bool(self.api_key)
+
+    @property
+    def available(self) -> bool:
+        """Any translation path: Groq, or the keyless fallback."""
+        return self.ready or free_translation_enabled()
 
     def _complete(self, system: str, user: str, response_format: dict) -> dict | None:
         if not self.ready:
@@ -117,10 +152,23 @@ class Translator:
             return list(texts)
         if sum(len(text) for text in texts) > MAX_TRANSLATION_CHARS:
             return None
-        key = TTLCache.key("t", self.model, lang, texts)
+        key = TTLCache.key("t", self.model if self.ready else "free", lang, texts)
         cached = self.cache.get(key)
         if cached is not None:
             return list(cached)
+        if not self.ready:
+            if not free_translation_enabled():
+                return None
+            # Probe with the first string so an unreachable service costs one timeout, not twenty.
+            first = free_translate(texts[0], lang)
+            if first is None:
+                return None
+            with ThreadPoolExecutor(max_workers=6) as pool:
+                result = [first, *pool.map(lambda text: free_translate(text, lang), texts[1:])]
+            if not all(isinstance(item, str) and item.strip() for item in result):
+                return None
+            self.cache.set(key, result)
+            return list(result)
         data = self._complete(
             TRANSLATE_PROMPT.format(language=LANGUAGE_NAMES[lang]),
             json.dumps({"strings": texts}, ensure_ascii=False),
@@ -139,8 +187,11 @@ class Translator:
         cached = self.cache.get(key)
         if cached is not None:
             return cached
-        data = self._complete(QUESTION_PROMPT, question, _schema("question", "english", {"type": "string"}))
-        english = data.get("english") if data else None
+        if not self.ready:
+            english = free_translate(question, "en", source="auto") if free_translation_enabled() else None
+        else:
+            data = self._complete(QUESTION_PROMPT, question, _schema("question", "english", {"type": "string"}))
+            english = data.get("english") if data else None
         if not isinstance(english, str) or not english.strip() or len(english) > 1000:
             return None
         english = english.strip()

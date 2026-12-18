@@ -101,3 +101,19 @@ With the index built and a Groq key set, run `python -m bailbrief.evaluate`. It 
 ## Tests and CI
 
 `python -m pytest` runs fully offline. GitHub Actions (`.github/workflows/ci.yml`) runs the tests on every push and fails if a `.env`, the raw dataset or a Groq key is committed.
+
+## Voice assistant (Nyra) and agentic AI
+
+BailBrief is **RAG + LLM + agentic AI**:
+
+- **RAG**: `retrieval.py` finds the right judgment passages in the Chroma index.
+- **LLM**: `generation.py` asks Groq to explain only those passages, then verifies every citation.
+- **Agent**: `agent.py` (`POST /api/agent`) takes a goal, plans, and calls tools one step at a time: `search_cases`, `get_case`, `explain_case` (the RAG + LLM pipeline), `compare_cases`, `case_stats`, `bail_guide` and `open_page`. With a `GROQ_API_KEY` the plan is made by Groq tool calling (a ReAct-style loop, at most 6 steps). Without a key, or if Groq fails, a built-in rule planner uses the same tools, so the agent always works. Every step (tool, reason, result, time) is returned and shown in the website. The same not-legal-advice guardrails run before any tool.
+
+**Nyra** (`bailbrief-v3-frontend/assets/assistant.js`) is the voice assistant in the bottom-right corner and the "Ask Nyra" button in the header. She speaks with a friendly female browser voice, listens through the microphone (Chrome or Edge), and understands:
+
+- Tab commands: "open the case library", "go to compare", "show insights", "open case 245", "go back", "scroll down".
+- Explanations: "explain bail", "what is anticipatory bail", "meaning of surety", "what is this page", "read this page".
+- Research goals for the agent: "compare case 245 and case 118", "how often is bail granted in Delhi", "find a case about medical bail".
+
+Shortcut: **Alt + V** opens Nyra and starts listening. Voice uses the browser's built-in Web Speech API, so no extra key is needed.

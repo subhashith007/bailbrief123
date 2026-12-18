@@ -1,0 +1,73 @@
+/* Nyra — voice assistant and AI agent panel */
+.nyra { position: fixed; right: 22px; bottom: 22px; z-index: 9000; font-family: var(--sans, system-ui, sans-serif); }
+.nyra-face { display: inline-block; width: 100%; height: 100%; }
+.nyra-face svg { width: 100%; height: 100%; display: block; }
+.nyra-eyes { transform-origin: 32px 33px; animation: nyra-blink 4.5s infinite; }
+@keyframes nyra-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+.is-speaking .nyra-mouth { animation: nyra-talk .22s infinite alternate; transform-origin: 32px 44px; }
+@keyframes nyra-talk { from { transform: scaleY(.6); } to { transform: scaleY(1.9); } }
+
+.nyra-panel { width: min(400px, calc(100vw - 28px)); height: min(620px, calc(100vh - 110px)); display: flex; flex-direction: column;
+  background: #fffdf9; color: #1c1814; border-radius: 22px; overflow: hidden; border: 1px solid #e7dfd3;
+  box-shadow: 0 24px 60px rgba(20,16,13,.35); animation: nyra-pop .25s ease; }
+.nyra-panel[hidden] { display: none; }
+@keyframes nyra-pop { from { opacity: 0; transform: translateY(14px) scale(.97); } }
+.nyra-head { display: flex; align-items: center; gap: 10px; padding: 12px 12px 12px 14px;
+  background: linear-gradient(135deg, #1d1713, #3a2418); color: #f3ece0; }
+.nyra-head .nyra-face { width: 40px; height: 40px; flex: none; }
+.nyra-title { display: flex; flex-direction: column; line-height: 1.2; flex: 1; min-width: 0; }
+.nyra-title strong { font-family: var(--display, Georgia, serif); font-size: 22px; font-weight: 600; }
+.nyra-title span { font-size: 11px; opacity: .75; letter-spacing: .02em; }
+.nyra-icon, .nyra-mode { background: rgba(243,236,224,.1); color: inherit; border: 1px solid rgba(243,236,224,.2);
+  border-radius: 999px; min-width: 32px; height: 32px; cursor: pointer; font-size: 14px; }
+.nyra-mode { font-size: 11px; padding: 0 10px; white-space: nowrap; }
+.nyra-mode.is-on { background: #d9a55b; color: #1d1713; border-color: #d9a55b; }
+
+.nyra-log { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; background: #f6f2eb; }
+.nyra-msg { max-width: 86%; padding: 9px 13px; border-radius: 16px; font-size: 14px; line-height: 1.45; white-space: pre-wrap; }
+.nyra-msg.bot { align-self: flex-start; background: #fff; border: 1px solid #e7dfd3; border-bottom-left-radius: 4px; }
+.nyra-msg.me { align-self: flex-end; background: #1d1713; color: #f3ece0; border-bottom-right-radius: 4px; }
+
+.nyra-agent { align-self: stretch; background: #fff; border: 1px solid #d6cab8; border-left: 4px solid #d9a55b; border-radius: 14px; padding: 10px 12px; font-size: 13px; }
+.nyra-agent.is-error { border-left-color: #c4502f; }
+.nyra-agent-head { display: flex; align-items: center; gap: 8px; font-weight: 600; color: #4a423a; }
+.nyra-dot { width: 9px; height: 9px; border-radius: 50%; background: #d9a55b; animation: nyra-pulse 1s infinite; }
+.nyra-dot.is-done { background: #13856a; animation: none; }
+@keyframes nyra-pulse { 50% { opacity: .3; } }
+.nyra-steps { list-style: none; margin: 8px 0 0; padding: 0 0 0 10px; border-left: 2px dashed #e7dfd3; display: grid; gap: 8px; }
+.nyra-steps li { animation: nyra-pop .3s ease; }
+.nyra-steps li.is-note { color: #7a7066; font-style: italic; }
+.nyra-steps li.is-bad .nyra-step-result { color: #a63f21; }
+.nyra-step-tool { font-weight: 600; color: #1c1814; }
+.nyra-step-tool small { color: #7a7066; font-weight: 400; }
+.nyra-step-thought { color: #4a423a; }
+.nyra-step-result { color: #0d6b55; font-size: 12.5px; }
+.nyra-go { display: inline-block; margin-top: 8px; color: #b2864a; font-weight: 600; text-decoration: none; }
+.nyra-disclaimer { margin: 6px 0 0; font-size: 11px; color: #7a7066; }
+
+.nyra-chips { display: flex; gap: 6px; overflow-x: auto; padding: 8px 12px 0; background: #fffdf9; scrollbar-width: none; }
+.nyra-chips button { flex: none; border: 1px solid #e7dfd3; background: #fbf6ee; color: #4a423a; font-size: 12px;
+  padding: 6px 10px; border-radius: 999px; cursor: pointer; }
+.nyra-chips button:hover { background: #efe8dd; }
+.nyra-live { min-height: 18px; padding: 4px 14px 0; font-size: 12px; color: #b2864a; font-style: italic; }
+.nyra-form { display: flex; gap: 6px; padding: 8px 12px 12px; }
+.nyra-form input { flex: 1; min-width: 0; border: 1px solid #d6cab8; border-radius: 999px; padding: 10px 14px; font: inherit; font-size: 14px; background: #fff; color: #1c1814; }
+.nyra-form input:focus { outline: 2px solid #d9a55b; outline-offset: 1px; }
+.nyra-mic, .nyra-send { width: 42px; height: 42px; border-radius: 50%; border: 0; cursor: pointer; flex: none; display: grid; place-items: center; }
+.nyra-mic { background: #ff8fab; color: #1d1713; }
+.nyra-mic svg { width: 20px; height: 20px; }
+.is-listening .nyra-mic { background: #c4502f; color: #fff; animation: nyra-pulse 1s infinite; }
+.nyra-send { background: #1d1713; color: #d9a55b; font-size: 16px; }
+
+.nav-nyra { display: inline-flex; align-items: center; gap: 8px; margin-right: 12px; padding: 4px 12px 4px 4px; border-radius: 999px;
+  border: 1px solid rgba(217,165,91,.6); background: rgba(217,165,91,.12); color: inherit; font: inherit; font-size: 13px; cursor: pointer; }
+.nav-nyra .nyra-face { width: 26px; height: 26px; }
+.nav-nyra:hover { background: rgba(217,165,91,.25); }
+@media (max-width: 900px) { .nav-nyra { margin-right: 6px; padding: 3px; } .nav-nyra > span:last-child { display: none; } }
+@media (max-width: 520px) {
+  .nyra { right: 12px; bottom: 12px; }
+  .nyra-panel { height: calc(100vh - 90px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .nyra-eyes, .is-speaking .nyra-mouth, .nyra-dot { animation: none; }
+}
